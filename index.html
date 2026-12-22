@@ -499,11 +499,14 @@
   <div class="modal">
     <button type="button" class="close" data-close-modal aria-label="닫기">✕</button>
     <span class="tag">9:16 STORY CARD</span>
-    <h3 id="modal-share-title">공유 카드가 저장됐어요 ✨</h3>
-    <p id="share-modal-desc">인스타 스토리에 올려 친구에게 내 2027 사주를 자랑해 보세요.</p>
-    <img class="share-preview" id="share-preview-img" alt="2027 신년 사주 공유 카드 미리보기">
-    <p class="share-tip" id="share-tip">저장이 안 됐다면 아래 이미지를 길게 눌러 '사진에 저장'을 골라 주세요.</p>
-    <button type="button" class="btn btn-gold" id="btn-save-again" style="margin-top:14px">이미지 다시 저장</button>
+    <h3 id="modal-share-title">공유 카드가 완성됐어요 ✨</h3>
+    <p id="share-modal-desc">인스타 스토리(9:16)에 딱 맞는 공유 카드예요. 저장 후 스토리에 올려 친구에게 내 2027 사주를 자랑해 보세요.</p>
+    <div id="share-preview-wrap" style="text-align:center">
+      <img class="share-preview" id="share-preview-img" alt="2027 신년 사주 공유 카드 미리보기" style="height:auto;max-height:52vh;object-fit:contain">
+      <div id="share-canvas-fallback" style="display:none;margin:14px auto 4px;max-width:250px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"></div>
+    </div>
+    <p class="share-tip" id="share-tip">인스타 인앱 브라우저에서는 아래 <b>공유 / 사진 저장</b> 버튼을 누르거나 이미지를 길게 눌러 '사진에 저장'을 골라 주세요.</p>
+    <button type="button" class="btn btn-gold" id="btn-save-again" style="margin-top:14px">공유 / 사진 저장</button>
     <button type="button" class="btn btn-outline" data-close-modal style="margin-top:8px">닫기</button>
   </div>
 </div>
@@ -1619,6 +1622,68 @@
     return new Blob([arr], { type: mime });
   }
 
+  function saveOrShareCard(blob, fileName){
+    if (!blob) return;
+    // 1순위: iOS/안드로이드 인앱 브라우저용 네이티브 공유 시트 (사진 저장 / 스토리 공유)
+    try {
+      if (navigator.share && typeof File === 'function'){
+        var f = new File([blob], fileName, { type: blob.type || 'image/jpeg' });
+        if (!navigator.canShare || navigator.canShare({ files: [f] })){
+          navigator.share({ files: [f], title: '2027 정미년 내 사주 카드' }).catch(function(){});
+          return;
+        }
+      }
+    } catch (e){ console.warn('share fallback', e); }
+    // 2순위: 데스크톱/일반 브라우저 다운로드
+    try {
+      var dlUrl = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = dlUrl; a.download = fileName; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(dlUrl); }, 6000);
+      toast('공유 카드 이미지를 저장했어요!');
+    } catch (e){
+      toast('이미지를 길게 눌러 사진에 저장해 주세요');
+    }
+  }
+
+  function showSharePreview(canvas, blob){
+    var img = $('#share-preview-img');
+    var fb = $('#share-canvas-fallback');
+    fb.style.display = 'none';
+    fb.innerHTML = '';
+    img.style.display = 'block';
+    if (state.lastShareBlobUrl){
+      try { URL.revokeObjectURL(state.lastShareBlobUrl); } catch (e){}
+      state.lastShareBlobUrl = null;
+    }
+    var srcUrl = '';
+    if (blob){
+      try {
+        srcUrl = URL.createObjectURL(blob);
+        state.lastShareBlobUrl = srcUrl;
+      } catch (e){}
+    }
+    if (!srcUrl){
+      try { srcUrl = canvas.toDataURL('image/jpeg', 0.92); } catch (e){}
+    }
+    img.onerror = function(){
+      // 인스타 인앱 WebView에서 img 디코딩까지 막힌 경우 canvas 직접 노출
+      img.style.display = 'none';
+      fb.innerHTML = '';
+      var disp = document.createElement('canvas');
+      disp.width = canvas.width;
+      disp.height = canvas.height;
+      disp.getContext('2d').drawImage(canvas, 0, 0);
+      disp.style.width = '100%';
+      disp.style.height = 'auto';
+      disp.style.display = 'block';
+      fb.appendChild(disp);
+      fb.style.display = 'block';
+    };
+    img.src = srcUrl;
+  }
+
   function saveShareCard(){
     if (!state.result) return;
     var res = state.result;
@@ -1626,41 +1691,46 @@
     try { canvas = drawShareCard(res); }
     catch (e){ console.error(e); toast('공유 카드 생성에 실패했어요'); return; }
     var dm = res.dm;
-    var fileName = '2027-신년사주-' + dm.ko + '-' + res.input.y + pad2(res.input.m) + pad2(res.input.d) + '.png';
+    var isInApp = /Instagram|KAKAOTALK|FBAN|FBAV|Line|NAVER/i.test(navigator.userAgent || '');
+    var fileName = '2027-신년사주-' + dm.ko + '-' + res.input.y + pad2(res.input.m) + pad2(res.input.d) + '.jpg';
     state.lastShareName = fileName;
-    var dataUrl = canvas.toDataURL('image/png');
-    state.lastShareDataUrl = dataUrl;
+    state.lastShareCanvas = canvas;
 
-    // 미리보기 모달
-    $('#share-preview-img').src = dataUrl;
-    var gLabel = res.input.gender === 'm' ? '남성' : (res.input.gender === 'f' ? '여성' : '');
-    $('#share-modal-desc').textContent = '인스타 스토리(9:16)에 딱 맞는 공유 카드예요. 저장 후 스토리에 올려 친구에게 내 2027 사주를 자랑해 보세요.';
-    openModal('#modal-share');
+    var onBlob = function(blob){
+      state.lastShareBlob = blob;
+      showSharePreview(canvas, blob);
+      $('#share-modal-desc').textContent = '인스타 스토리(9:16)에 딱 맞는 공유 카드예요. 저장 후 스토리에 올려 친구에게 내 2027 사주를 자랑해 보세요.';
+      openModal('#modal-share');
+      if (!isInApp && blob){
+        saveOrShareCard(blob, fileName);
+      }
+    };
 
-    // 다운로드 시도 (file:// / blob 모두)
     try {
-      var blob = dataUrlToBlob(dataUrl);
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = fileName; a.rel = 'noopener';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-      toast('공유 카드 PNG가 저장됐어요!');
-    } catch (e){ console.warn(e); }
+      if (canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if (blob) onBlob(blob);
+          else onBlob(dataUrlToBlob(canvas.toDataURL('image/jpeg', 0.92)));
+        }, 'image/jpeg', 0.92);
+      } else {
+        onBlob(dataUrlToBlob(canvas.toDataURL('image/jpeg', 0.92)));
+      }
+    } catch (e){
+      console.warn(e);
+      onBlob(null);
+    }
   }
 
   $('#btn-share-card').addEventListener('click', saveShareCard);
   $('#btn-save-again').addEventListener('click', function(){
-    if (!state.lastShareDataUrl) return;
-    try {
-      var blob = dataUrlToBlob(state.lastShareDataUrl);
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = state.lastShareName;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-      toast('다시 저장했어요!');
-    } catch (e){ toast('이미지를 길게 눌러 저장해 주세요'); }
+    if (state.lastShareBlob){
+      saveOrShareCard(state.lastShareBlob, state.lastShareName || '2027-신년사주.jpg');
+    } else if (state.lastShareCanvas){
+      try {
+        var b = dataUrlToBlob(state.lastShareCanvas.toDataURL('image/jpeg', 0.92));
+        saveOrShareCard(b, state.lastShareName || '2027-신년사주.jpg');
+      } catch (e){ toast('이미지를 길게 눌러 저장해 주세요'); }
+    }
   });
 
   // CTA — direct link to live Littly checkout (no modal block!)
