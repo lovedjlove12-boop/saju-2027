@@ -480,10 +480,10 @@
         <span class="p">10,000원</span>
         <span class="won">/ 기본 리포트 · A4 20쪽 이상</span>
       </div>
-      <button type="button" class="btn btn-gold" id="btn-cta" style="margin-top:12px">2027 정미년 맞춤 사주 PDF 리포트 받기 (오픈특가 10,000원)</button>
-        <p class="cta-note" style="margin-top:8px;font-size:11px;color:rgba(244,238,225,0.65);text-align:center;">A4 20쪽 이상 · 2027 총운·재물·연애·월별 캘린더 (크몽 정책에 따라 결제 수수료 별도)</p>
-        <p class="cta-note" style="margin-top:4px;font-size:11px;color:rgba(244,238,225,0.55);text-align:center;">오픈특가 기간: 게시 승인일로부터 14일 (상한 2027-01-15) · 정가 전환 예정</p>
-      <p class="micro">결제 페이지는 크몽 등록 준비 중이에요. 곧 이 버튼이 바로 연결됩니다.</p>
+      <a class="btn btn-gold" id="btn-cta" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:block;text-align:center;text-decoration:none;box-sizing:border-box;">2027 정미년 맞춤 사주 PDF 리포트 받기 (오픈특가 10,000원)</a>
+        <p class="cta-note" style="margin-top:8px;font-size:11px;color:rgba(244,238,225,0.65);text-align:center;">A4 20쪽 이상 · 2027 총운·재물·연애·월별 캘린더 · 카카오페이·네이버페이·카드 즉시 결제</p>
+        <p class="cta-note" style="margin-top:4px;font-size:11px;color:rgba(244,238,225,0.55);text-align:center;">오픈특가 기간: 상한 2027-01-15 · 정가 전환 예정</p>
+      <p class="micro">버튼을 누르면 안전한 리틀리 결제 페이지로 이동해요. 결제 후 48시간 이내 이메일로 PDF를 보내드려요.</p>
     </div>
 
     <div class="site-foot">
@@ -1687,8 +1687,8 @@
     } catch (e){ toast('이미지를 길게 눌러 저장해 주세요'); }
   });
 
-  // CTA
-  $('#btn-cta').addEventListener('click', function(){ openModal('#modal-cta'); });
+  // CTA — direct link to live Littly checkout (no modal block!)
+  // $('#btn-cta') is now an <a> tag opening https://litt.ly/jubl/sale/sXDu5rs
 
   /* =========================================================
      8. 시작
