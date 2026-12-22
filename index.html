@@ -1718,5 +1718,24 @@
   };
 })();
 </script>
+
+<!-- GoatCounter — 쿠키 없는 프라이버시 친화 유입·클릭 분석 -->
+<script data-goatcounter="https://jublsaju.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var cta = document.getElementById('btn-cta');
+  if (cta) {
+    cta.addEventListener('click', function(){
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+          path: 'click-littly-checkout',
+          title: 'Click Littly Checkout',
+          event: true
+        });
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
