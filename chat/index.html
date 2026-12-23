@@ -460,10 +460,10 @@
       <div class="form-error" id="form-error" role="alert"></div>
 
       <button type="submit" class="btn btn-gold" id="btn-start">내 2027 사주로 상담 시작하기 →</button>
-      <p class="micro" id="privacy-note">브라우저에서 만세력 8글자만 계산해 전송해요. 생년월일·출생시간 원본은 어디에도 보내지 않아요.</p>
+      <p class="micro" id="privacy-note">브라우저에서 만세력 8글자만 계산해 전송해요. 생년월일·출생시간은 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다 (만세력 8글자만 전달).</p>
     </form>
 
-    <p class="privacy-line" id="privacy-line">🔒 <b>원본 생년월일·출생시간은 서버·AI에 저장·전달되지 않고, 만세력 8글자만 해석에 사용됩니다</b> · 무료 횟수 제한만 해시 키와 횟수로 최대 24시간 보관</p>
+    <p class="privacy-line" id="privacy-line">🔒 <b>생년월일·출생시간은 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다 (만세력 8글자만 전달)</b> · 무료 횟수 제한만 해시 키와 횟수로 최대 24시간 보관</p>
 
     <!-- 간이 만세력 미리보기 -->
     <div class="card pv-card" id="manse-preview" hidden>
@@ -1580,7 +1580,7 @@
   }
 
   /* ---------- 라이브 API ----------
-     프라이버시: 원본 생년월일·출생시간·계산된 성향 등은 보내지 않는다.
+     프라이버시: 원본 생년월일·출생시간·계산된 성향 등은 서버로 보내지 않는다(이 기기 브라우저 localStorage에만 저장).
      만세력 기둥 8글자(pillars) + 성별 + 고민 분야 + 출생시간 미상 여부 + 질문 원문만 전송. */
   function profileForApi(p){
     return {
@@ -1879,7 +1879,7 @@
     // 데모모드 표시 문구
     if (IS_DEMO){
       var note = document.getElementById('privacy-note');
-      if (note) note.innerHTML = '데모 체험 모드 — 모든 계산이 브라우저 안에서만 이뤄지고, 입력값은 어디에도 전송되지 않아요.';
+      if (note) note.innerHTML = '데모 체험 모드 — 모든 계산이 이 브라우저 안에서만 이뤄지고, 입력값은 이 브라우저에만 저장되며 서버로 전송되지 않아요.';
     }
   }
 
