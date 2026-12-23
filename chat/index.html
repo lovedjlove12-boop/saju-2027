@@ -180,15 +180,16 @@
   .profile-strip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
   .chat-log{display:flex; flex-direction:column; gap:12px; padding:16px 0 4px}
-  .msg{display:flex; gap:8px; align-items:flex-end}
+  .msg{display:flex; gap:8px; align-items:flex-start; min-width:0}
   .msg.user{justify-content:flex-end}
   .msg .avatar{
-    width:28px; height:28px; flex:0 0 auto; border-radius:9px; display:grid; place-items:center;
+    width:28px; height:28px; flex:0 0 auto; border-radius:9px; display:grid; place-items:center; margin-top:2px;
     font-family:var(--serif); font-size:13px; color:var(--gold);
     background:linear-gradient(160deg, rgba(231,201,141,.16), rgba(231,201,141,.03)); border:1px solid var(--line2);
   }
-  .bubble{max-width:84%; padding:11px 14px; border-radius:16px; font-size:14px; line-height:1.68; white-space:pre-line; word-break:keep-all}
-  .msg.ai .bubble{background:linear-gradient(165deg, rgba(22,32,62,.94), rgba(13,20,42,.95)); border:1px solid var(--line); border-bottom-left-radius:5px; box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .bubble{max-width:84%; min-width:0; padding:12px 15px; border-radius:16px; font-size:14px; line-height:1.68; white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere}
+  .msg.ai .bubble{flex:1 1 0; max-width:none; padding:13px 15px; background:linear-gradient(165deg, rgba(22,32,62,.94), rgba(13,20,42,.95)); border:1px solid var(--line); border-top-left-radius:5px; border-bottom-left-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .msg.ai .bubble.typing-bubble{flex:0 0 auto; padding:11px 16px}
   .msg.user .bubble{background:linear-gradient(135deg,#F4DDA9,#CFA862); color:#1A1305; font-weight:600; border-bottom-right-radius:5px; white-space:pre-wrap}
   .typing{display:inline-flex; gap:4px; align-items:center; height:20px}
   .typing i{width:6px; height:6px; border-radius:50%; background:var(--gold); opacity:.4; animation:blink 1s infinite}
@@ -264,26 +265,33 @@
   .chat-spacer{height:148px}
   .composer{
     position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:560px;
-    padding:10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); z-index:40;
+    box-sizing:border-box; overflow-x:clip;
+    padding:10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); z-index:40;
     background:linear-gradient(180deg, rgba(7,11,23,0), rgba(7,11,23,.94) 26%, #070B17 58%);
   }
   @media (min-width:800px){ .composer{max-width:620px} }
-  .composer-row{display:flex; gap:8px; align-items:stretch}
-  .q-input-wrap{position:relative; flex:1; min-width:0; display:flex; align-items:center; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:16px; padding:0 12px}
+  .composer-row{display:flex; gap:8px; align-items:stretch; width:100%; min-width:0}
+  .q-input-wrap{position:relative; flex:1 1 auto; min-width:0; display:flex; align-items:center; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:16px; padding:0 12px}
   .q-input-wrap:focus-within{border-color:var(--gold2); box-shadow:0 0 0 3px rgba(231,201,141,.14)}
-  .q-input{flex:1; min-width:0; background:transparent; border:0; outline:0; color:var(--ink); font-family:inherit; font-size:15px; padding:13px 0; min-height:48px}
-  .q-input::placeholder{color:var(--dim); font-size:13.5px}
-  .q-count{font-size:11px; color:var(--dim); margin-left:8px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .q-input{flex:1 1 auto; width:100%; min-width:0; background:transparent; border:0; outline:0; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.35; padding:13px 0; min-height:48px}
+  .q-input::placeholder{color:var(--dim); font-size:13.5px; opacity:1}
+  .q-count{flex:0 0 auto; font-size:11px; color:var(--dim); margin-left:8px; font-variant-numeric:tabular-nums; white-space:nowrap}
   .q-count.near{color:#FFB37A}
   .q-count.over{color:#FF9B8A; font-weight:700}
   .q-error{font-size:11.5px; color:#FFB3A3; background:rgba(255,120,100,.08); border:1px solid rgba(255,120,100,.24); border-radius:12px; padding:7px 11px; margin:0 0 7px; line-height:1.5}
   .q-error[hidden]{display:none}
   .privacy-line{font-size:11px; color:var(--dim); line-height:1.6; margin:12px 4px 0; text-align:center}
   .privacy-line b{color:var(--muted); font-weight:600}
-  .send-btn{width:50px; flex:0 0 auto; border:0; border-radius:16px; background:linear-gradient(135deg,#F4DDA9,#CFA862); color:#1A1305; display:grid; place-items:center; cursor:pointer; box-shadow:0 8px 20px rgba(207,168,98,.28)}
+  .send-btn{width:50px; min-width:50px; max-width:50px; flex:0 0 50px; padding:0; margin:0; border:0; border-radius:16px; background:linear-gradient(135deg,#F4DDA9,#CFA862); color:#1A1305; display:grid; place-items:center; cursor:pointer; box-shadow:0 8px 20px rgba(207,168,98,.28)}
   .send-btn svg{width:20px; height:20px; fill:currentColor; stroke:none; transform:translateX(-1px)}
   .send-btn:disabled{opacity:.4; cursor:default; box-shadow:none}
-  .composer-meta{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:7px; padding:0 2px}
+  .composer-meta{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:7px; padding:0 2px; flex-wrap:wrap}
+  .composer-cta{
+    display:inline-flex; align-items:center; gap:4px; font-family:inherit; font-size:12px; font-weight:800; letter-spacing:-.01em;
+    color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862); border:0; border-radius:999px;
+    padding:7px 12px; cursor:pointer; white-space:nowrap; margin-left:auto; box-shadow:0 6px 16px rgba(207,168,98,.26);
+  }
+  .composer-cta[hidden]{display:none}
   .remain{font-size:11.5px; font-weight:700; color:var(--gold); border:1px solid var(--line2); background:var(--gold-soft); padding:3px 9px; border-radius:999px; white-space:nowrap}
   .remain.zero{color:var(--dim); border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.04)}
   .cooldown{font-size:11px; color:var(--dim); white-space:nowrap}
@@ -521,6 +529,7 @@
       <div class="q-error" id="q-error" role="alert" hidden></div>
       <div class="composer-meta">
         <span class="remain" id="badge-bottom">무료 질문 2/2 남음</span>
+        <button type="button" class="composer-cta" id="btn-report-shortcut" hidden>2027 상세 리포트 보기 →</button>
         <span class="cooldown" id="cooldown-note" hidden></span>
       </div>
     </div>
@@ -985,7 +994,7 @@
     }
     hourSel.innerHTML = h;
     var m = '';
-    for (var j = 0; j < 60; j += 5) m += '<option value="' + j + '">' + pad2(j) + '분</option>';
+    for (var j = 0; j < 60; j++) m += '<option value="' + j + '">' + pad2(j) + '분</option>';
     minuteSel.innerHTML = m;
   })();
 
@@ -1198,13 +1207,13 @@
   /* =====================================================================
      2단계 — 채팅
      ===================================================================== */
-  var chatLog, qInput, qCount, qError, btnSend, badgeTop, badgeBottom, cdNote, suggestWrap, composer, composerLocked, paywallEl;
+  var chatLog, qInput, qCount, qError, btnSend, badgeTop, badgeBottom, cdNote, suggestWrap, composer, composerLocked, paywallEl, btnReport;
 
   function cacheEls(){
     chatLog = $('#chat-log'); qInput = $('#q-input'); qCount = $('#q-count'); qError = $('#q-error'); btnSend = $('#btn-send');
     badgeTop = $('#badge-top'); badgeBottom = $('#badge-bottom'); cdNote = $('#cooldown-note');
     suggestWrap = $('#suggest-wrap'); composer = $('#composer'); composerLocked = $('#composer-locked');
-    paywallEl = $('#paywall');
+    paywallEl = $('#paywall'); btnReport = $('#btn-report-shortcut');
   }
 
   function showQError(msg, kind){
@@ -1252,7 +1261,7 @@
     var wrap = document.createElement('div');
     wrap.className = 'msg ai';
     wrap.id = 'typing-row';
-    wrap.innerHTML = '<span class="avatar" aria-hidden="true">' + esc(state.profile ? state.profile.dayMasterHan : '丁') + '</span><div class="bubble"><span class="typing" aria-label="답변 작성 중"><i></i><i></i><i></i></span></div>';
+    wrap.innerHTML = '<span class="avatar" aria-hidden="true">' + esc(state.profile ? state.profile.dayMasterHan : '丁') + '</span><div class="bubble typing-bubble"><span class="typing" aria-label="답변 작성 중"><i></i><i></i><i></i></span></div>';
     chatLog.appendChild(wrap);
     scrollBottom();
     return wrap;
@@ -1276,6 +1285,7 @@
       el.textContent = txt;
       el.classList.toggle('zero', remain === 0);
     });
+    if (btnReport) btnReport.hidden = !(remain === 0 && !state.paywallShown);
   }
 
   function profileLineText(p){
@@ -1362,7 +1372,7 @@
     setComposerLocked(false);
     paywallEl.hidden = true;
     suggestWrap.style.display = '';
-    qInput.placeholder = state.used >= FREE_LIMIT ? '3번째 질문 → 상세 리포트 안내' : '사주에게 궁금한 걸 물어보세요';
+    qInput.placeholder = state.used >= FREE_LIMIT ? '추가로 궁금한 걸 적어보세요' : '사주에게 궁금한 걸 물어보세요';
     updateCount();
     refreshComposer();
     showScreen('chat');
@@ -1435,7 +1445,7 @@
         saveStore();
         updateBadges();
         if (state.used >= FREE_LIMIT){
-          qInput.placeholder = '3번째 질문 → 상세 리포트 안내';
+          qInput.placeholder = '추가로 궁금한 걸 적어보세요';
         }
         scrollBottom();
       } else if (res && res.limit === 'daily_cap'){
@@ -1590,6 +1600,16 @@
     return lines.join('\n');
   }
 
+  function fillPaywallContent(){
+    var p = state.profile;
+    var res = state.res || computeSajuFromProfile(p);
+    if (!res) res = { dm: DAY_MASTERS[0], needEl: 0 };
+    var t1 = '2027 정미년, ' + p.dayMasterKo + ' 일간의 이 질문에 대한 답은 두 갈래로 갈려요.';
+    var t2 = p.topic + '의 분기점은 ' + (p.luckyMonthNum || res.dm.luckyMonth.m) + '월과 ' + (p.careMonthNum || res.dm.careMonth.m) + '월 — 어느 쪽을 먼저 잡느냐가 한 해의 결을 바꿉니다.';
+    $('#teaser-text').innerHTML = esc(t1) + '<br>' + esc(t2);
+    $('#locked-blur').textContent = buildLockedText(res);
+  }
+
   function showPaywall(q, silent){
     if (!silent && !state.paywallShown){
       gcEvent('saju_paywall_shown', '페이월 노출');
@@ -1598,19 +1618,24 @@
     if (q) state.q3 = q;
     saveStore();
 
-    var p = state.profile;
-    var res = state.res || computeSajuFromProfile(p);
-    if (!res) res = { dm: DAY_MASTERS[0], needEl: 0 };
-
-    var t1 = '2027 정미년, ' + p.dayMasterKo + ' 일간의 이 질문에 대한 답은 두 갈래로 갈려요.';
-    var t2 = p.topic + '의 분기점은 ' + (p.luckyMonthNum || res.dm.luckyMonth.m) + '월과 ' + (p.careMonthNum || res.dm.careMonth.m) + '월 — 어느 쪽을 먼저 잡느냐가 한 해의 결을 바꿉니다.';
-    $('#teaser-text').innerHTML = esc(t1) + '<br>' + esc(t2);
-    $('#locked-blur').textContent = buildLockedText(res);
-
+    fillPaywallContent();
     paywallEl.hidden = false;
     setComposerLocked(true);
     updateBadges();
     if (!silent) setTimeout(scrollToPaywall, 120);
+  }
+
+  /* 무료 질문을 모두 쓴 상태에서 '상세 리포트 보기 →' 바로가기 —
+     3번째 질문을 입력하지 않아도 잠긴 페이월을 미리 열어 보여준다. 입력창은 그대로 두어
+     3번째 질문을 보내는 기존 블러 페이월 흐름도 그대로 동작한다. */
+  function openPaywallPreview(){
+    if (!state.profile) return;
+    if (state.paywallShown){ scrollToPaywall(); return; }
+    fillPaywallContent();
+    paywallEl.hidden = false;
+    gcEventOnce('saju_paywall_preview', '페이월 바로가기 열기');
+    updateBadges();
+    setTimeout(scrollToPaywall, 120);
   }
 
   function computeSajuFromProfile(p){
@@ -1657,6 +1682,7 @@
     $all('.suggest-btn').forEach(function(b){
       b.addEventListener('click', function(){ handleSend(b.getAttribute('data-q')); });
     });
+    if (btnReport) btnReport.addEventListener('click', function(){ openPaywallPreview(); });
   }
 
   /* =====================================================================
