@@ -198,6 +198,24 @@
   @keyframes blink{0%,100%{opacity:.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-2px)}}
   .msg-err{align-self:center; font-size:12px; color:#FFB3A3; background:rgba(255,120,100,.08); border:1px solid rgba(255,120,100,.22); padding:7px 12px; border-radius:999px; text-align:center}
 
+  /* ---------- 인라인 블러 가리기 칩 (답변 속 [[BLUR]]월 → ██월) ---------- */
+  .spoiler-blur{
+    display:inline-flex; align-items:center; justify-content:center; overflow:hidden;
+    vertical-align:-0.16em; height:1.5em; min-width:2.5em; padding:0 .46em; margin:0 .1em;
+    font-family:inherit; font-size:.9em; font-weight:900; line-height:1; letter-spacing:.04em;
+    color:var(--gold); background:linear-gradient(120deg, rgba(231,201,141,.30), rgba(231,201,141,.10));
+    border:1px solid var(--line2); border-radius:9px;
+    box-shadow:inset 0 0 0 1px rgba(7,11,23,.4), 0 4px 12px rgba(0,0,0,.28), 0 0 0 0 rgba(231,201,141,0);
+    cursor:pointer; user-select:none; -webkit-user-select:none;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+    animation:blurPulse 2.4s ease-in-out infinite;
+  }
+  .spoiler-blur .spoiler-blur-blk{display:inline-block; filter:blur(1.15px); -webkit-filter:blur(1.15px); opacity:.95; transform:scale(1.04)}
+  .spoiler-blur:hover{border-color:var(--gold); background:linear-gradient(120deg, rgba(231,201,141,.42), rgba(231,201,141,.16))}
+  .spoiler-blur:active{transform:scale(.96)}
+  .spoiler-blur:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  @keyframes blurPulse{0%,100%{box-shadow:inset 0 0 0 1px rgba(7,11,23,.4), 0 4px 12px rgba(0,0,0,.28), 0 0 0 0 rgba(231,201,141,0)} 50%{box-shadow:inset 0 0 0 1px rgba(7,11,23,.4), 0 4px 12px rgba(0,0,0,.28), 0 0 0 3px rgba(231,201,141,.12)}}
+
   .suggest-wrap{padding:6px 0 8px}
   .suggest-label{display:block; font-size:10.5px; letter-spacing:.14em; color:var(--dim); margin-bottom:7px; font-weight:700}
   .suggest-row{display:flex; gap:8px; flex-wrap:wrap}
@@ -260,6 +278,42 @@
   .plan-desc{font-size:11.8px; color:var(--muted); margin:5px 0 0; line-height:1.55}
   .plan-go{font-size:11.5px; font-weight:700; color:var(--gold); margin-top:7px; display:inline-block}
   .paywall-note{font-size:11px; color:var(--dim); margin:10px 0 0; line-height:1.6; text-align:center}
+
+  /* ---------- 요금제 시트 (가린 내용 확인 — 블러 칩 탭) ---------- */
+  .sheet-backdrop{
+    position:fixed; inset:0; z-index:70; display:flex; align-items:flex-end; justify-content:center;
+    background:rgba(3,6,15,.74); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  }
+  .sheet-backdrop[hidden]{display:none}
+  .sheet{
+    position:relative; width:100%; max-width:560px; max-height:90vh; overflow-y:auto;
+    border-radius:26px 26px 0 0; padding:22px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+    background:linear-gradient(175deg, #151F41, #0B1226 58%, #0A1022);
+    border:1px solid var(--line2); border-bottom:0; box-shadow:0 -22px 60px rgba(0,0,0,.55);
+    animation:sheetUp .22s ease-out;
+  }
+  @media (min-width:640px){ .sheet{border-radius:26px; margin-bottom:24px; border-bottom:1px solid var(--line2)} }
+  @keyframes sheetUp{from{transform:translateY(26px); opacity:.4} to{transform:translateY(0); opacity:1}}
+  .sheet-close{
+    position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%;
+    display:grid; place-items:center; font-family:inherit; font-size:15px; line-height:1; color:var(--muted);
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); cursor:pointer;
+  }
+  .sheet .lock-tag{margin-bottom:6px}
+  .sheet h3{font-family:var(--serif); font-size:21px; margin:0 36px 7px 0; line-height:1.38; letter-spacing:-.01em}
+  .sheet h3 em{font-style:normal; color:var(--gold)}
+  .sheet-sub{font-size:12.8px; color:var(--muted); margin:0 0 15px; line-height:1.65}
+  .sheet-main{display:flex; flex-direction:column; gap:3px; font-size:19px; padding:17px 16px 16px; border-radius:20px; line-height:1.25}
+  .sheet-main .sheet-main-kicker{align-self:center; display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.03em; color:#2E2108; background:rgba(26,19,5,.14); border:1px solid rgba(26,19,5,.22); padding:2px 9px; border-radius:999px}
+  .sheet-main .sheet-main-label{display:block; font-size:19px; font-weight:800; letter-spacing:-.02em}
+  .sheet-main .sheet-main-meta{display:block; font-size:11.5px; font-weight:700; opacity:.74}
+  .sheet-plans{display:flex; flex-direction:column; gap:8px}
+  .sheet-plans .plan{padding:10px 13px; border-radius:14px}
+  .sheet-plans .plan-name{font-size:12.5px}
+  .sheet-plans .plan-price{font-size:15px}
+  .sheet-plans .plan-desc{font-size:10.8px; margin-top:3px}
+  .sheet-plans .plan-go{font-size:10.5px; margin-top:3px}
+  body.sheet-open{overflow:hidden}
 
   /* ---------- composer (fixed bottom) ---------- */
   .chat-spacer{height:148px}
@@ -489,17 +543,14 @@
         <div class="unlock-head">
           <h3>무료 질문 2회를 다 쓰셨어요 🔒</h3>
           <p>방금 그 흐름, 사실 2027년 월별로 좋고 나쁨이 완전히 갈립니다. 유료 리포트에서는 재물·연애·직장운을 월별로 짚고, 조심할 달과 밀어붙일 달을 구분해 드려요.</p>
-          <a class="btn btn-gold cta-main" id="btn-paywall-main" data-plan="main" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">내 2027년 전체 리포트 보기 →</a>
-          <p class="cta-sub">2,900원부터 · 결제 후 바로 확인</p>
+          <a class="btn btn-gold cta-main sheet-main" id="btn-paywall-main" data-plan="2900" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">
+            <span class="sheet-main-kicker">추천 · 가벼운 입문 요약본</span>
+            <span class="sheet-main-label">가린 내용 바로 확인하기 · 2,900원</span>
+            <span class="sheet-main-meta">2027 핵심 요약 · 4쪽 PDF · 결제 후 바로 확인</span>
+          </a>
         </div>
         <div class="plans">
-          <a class="plan" data-plan="2900" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">
-            <div class="plan-top"><span class="plan-name">2027 핵심 요약 · 4쪽 PDF</span><span class="plan-price">2,900원</span></div>
-            <p class="plan-desc">총운 키워드 · 재물/연애/일 한 줄 · 행운의 달 · 조심할 달</p>
-            <span class="plan-go">리틀리에서 바로 받기 →</span>
-          </a>
-          <a class="plan rec" data-plan="10000" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">
-            <span class="rec-badge">추천</span>
+          <a class="plan" data-plan="10000" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">
             <div class="plan-top"><span class="plan-name">12개월 상세 전략 · 20쪽 PDF</span><span class="plan-price">10,000원</span></div>
             <p class="plan-desc">월별 캘린더 · 심화 해석 · 실천 체크리스트 · 한 페이지 요약 카드</p>
             <span class="plan-go">리틀리에서 바로 받기 →</span>
@@ -559,6 +610,34 @@
 
 </div>
 
+<!-- ================= 가린 내용 확인 — 요금제 시트 (블러 칩 탭) ================= -->
+<div class="sheet-backdrop" id="pricing-sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button type="button" class="sheet-close" id="sheet-close" aria-label="닫기">✕</button>
+    <span class="lock-tag">🔒 가려진 내용</span>
+    <h3 id="sheet-title"><em>가려진 달</em>, 지금 바로 확인해볼까요?</h3>
+    <p class="sheet-sub">그 달이 언제인지, 2027년 월별 흐름·행운의 달·조심할 달을 2027 핵심 요약에서 가장 먼저 알려드려요.</p>
+    <a class="btn btn-gold cta-main sheet-main" id="sheet-main-2900" data-plan="2900" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">
+      <span class="sheet-main-kicker">추천 · 가벼운 입문 요약본</span>
+      <span class="sheet-main-label">가린 내용 바로 확인하기 · 2,900원</span>
+      <span class="sheet-main-meta">2027 핵심 요약 · 4쪽 PDF · 결제 후 바로 확인</span>
+    </a>
+    <div class="sheet-plans" style="margin-top:16px">
+      <a class="plan" data-plan="10000" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">
+        <div class="plan-top"><span class="plan-name">12개월 상세 전략 · 20쪽 PDF</span><span class="plan-price">10,000원</span></div>
+        <p class="plan-desc">월별 캘린더 · 심화 해석 · 실천 체크리스트 · 한 페이지 요약 카드</p>
+        <span class="plan-go">리틀리에서 바로 받기 →</span>
+      </a>
+      <a class="plan" data-plan="19000" href="https://litt.ly/jubl/sale/sXDu5rs" target="_blank" rel="noopener noreferrer">
+        <div class="plan-top"><span class="plan-name">둘 궁합 리포트 PDF</span><span class="plan-price">19,000원</span></div>
+        <p class="plan-desc">2인 합본 · 커플·베프·썸 2027 케미 · 함께 가면 좋은 달</p>
+        <span class="plan-go">리틀리에서 바로 받기 →</span>
+      </a>
+    </div>
+    <p class="paywall-note">리틀리 결제 페이지로 이동 · 카카오페이·네이버페이·카드 즉시 결제<br>결제 후 48시간 이내 이메일로 PDF를 보내드려요</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -575,8 +654,9 @@
   var FREE_LIMIT = 2;
   var MAX_Q = 120;
   var COOLDOWN_MS = 3000;
-  // 2회차 답변 마지막 줄 떡밥 — 흰욘(뮤즈) 확정 예시 문장
-  var TEASER_TAIL = '근데 이 흐름이 뒤집히는 달이 따로 있어요. 그건 유료 리포트에서 월별로 짚어드립니다.';
+  // 2회차 답변 마지막 문장 인라인 블러 토큰 — 프론트가 블러 칩(██월)으로 렌더
+  var BLUR_TOKEN = '[[BLUR]]';
+  var BLUR_TAIL = '실제로 가장 흐름이 크게 바뀌는 달은 [[BLUR]]월이에요.';
   var IS_DEMO = !API_BASE || /YOUR_|REPLACE|example/i.test(API_BASE);
   var DEMO_SIM = (function(){ var m = /[?&]sim=([a-z_]+)/.exec(location.search); return m ? m[1] : ''; })();
 
@@ -1235,12 +1315,42 @@
     return t;
   }
 
+  /* 인라인 블러 토큰([[BLUR]])·블록 문자(█, ██) 안전망 → 탭 가능한 블러 칩 */
+  var BLUR_SPLIT_RE = /(\[\[BLUR\]\]|█+)/g;
+  function buildSpoilerChip(){
+    var chip = document.createElement('span');
+    chip.className = 'spoiler-blur';
+    chip.setAttribute('role', 'button');
+    chip.setAttribute('tabindex', '0');
+    chip.setAttribute('aria-label', '가려진 내용 보기 · 탭하면 확인 방법이 열려요');
+    var blk = document.createElement('span');
+    blk.className = 'spoiler-blur-blk';
+    blk.setAttribute('aria-hidden', 'true');
+    blk.textContent = '██';
+    chip.appendChild(blk);
+    chip.addEventListener('click', function(ev){ ev.preventDefault(); openPricingSheet(); });
+    chip.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openPricingSheet(); }
+    });
+    return chip;
+  }
+  function renderBubbleText(bubble, text){
+    var s = String(text == null ? '' : text).replace(/\[+\s*BLUR\s*\]+/gi, BLUR_TOKEN);
+    var parts = s.split(BLUR_SPLIT_RE);
+    bubble.textContent = '';
+    parts.forEach(function(part){
+      if (!part) return;
+      if (part === BLUR_TOKEN || /^█+$/.test(part)) bubble.appendChild(buildSpoilerChip());
+      else bubble.appendChild(document.createTextNode(part));
+    });
+  }
+
   function appendMsg(role, text, extraClass){
     var wrap = document.createElement('div');
     wrap.className = 'msg ' + role;
     if (role === 'ai'){
       wrap.innerHTML = '<span class="avatar" aria-hidden="true">' + esc(state.profile ? state.profile.dayMasterHan : '丁') + '</span><div class="bubble"></div>';
-      wrap.querySelector('.bubble').textContent = text;
+      renderBubbleText(wrap.querySelector('.bubble'), text);
     } else {
       wrap.innerHTML = '<div class="bubble"></div>';
       wrap.querySelector('.bubble').textContent = text;
@@ -1495,9 +1605,9 @@
   }
 
   /* ---------- 내장 Mock(데모) ----------
-     흰욘(뮤즈) 확정 규칙 반영:
-       · 1회차 — 핵심 결론 1개 + 근거 오행/십성 1개 + 올해 조심할 포인트 1개, 250자 이내 3~4줄, 떡밥 없음
-       · 2회차 — 답하되 가장 궁금해할 핵심(시기·금액·상대·결과)은 숨기고, 마지막 줄에 떡밥 1줄
+     실사용자 피드백 반영 규칙:
+       · 1회차 — 핵심 결론 1개 + 근거 오행/십성 1개 + 올해 조심할 포인트 1개, 250자 이내 3~4줄, 블러 토큰 없음
+       · 2회차 — 충분히 풀이한 뒤 마지막 문장에 인라인 블러 토큰([[BLUR]]월) 1개
   ---------- */
   var MOCK_ANSWERS_1 = {
     '연애운': function(p){
@@ -1571,10 +1681,10 @@
     if (isSecond){
       var fn2 = MOCK_ANSWERS_2[topic] || MOCK_ANSWERS_2['올해 총운'];
       var body2 = fn2(p);
-      // 떡밥 1줄 포함 250자 이내
-      var budget = 250 - countChars(TEASER_TAIL) - 1;
+      // 블러 문장 포함 250자 이내
+      var budget = 250 - countChars(BLUR_TAIL) - 1;
       body2 = Array.from(body2).length > budget ? Array.from(body2).slice(0, budget).join('').replace(/[\s,·]+$/, '') : body2;
-      return trimTo250(body2 + '\n' + TEASER_TAIL);
+      return trimTo250(body2 + '\n' + BLUR_TAIL);
     }
     var fn1 = MOCK_ANSWERS_1[topic] || MOCK_ANSWERS_1['올해 총운'];
     return trimTo250(fn1(p));
@@ -1638,6 +1748,21 @@
     setTimeout(scrollToPaywall, 120);
   }
 
+  /* ---------- 가린 내용 확인 — 요금제 시트 (인라인 블러 칩 탭) ---------- */
+  function openPricingSheet(){
+    var sheet = document.getElementById('pricing-sheet');
+    if (!sheet) return;
+    sheet.hidden = false;
+    document.body.classList.add('sheet-open');
+    gcEvent('saju_blur_tap', '인라인 블러 칩 탭');
+  }
+  function closePricingSheet(){
+    var sheet = document.getElementById('pricing-sheet');
+    if (!sheet) return;
+    sheet.hidden = true;
+    document.body.classList.remove('sheet-open');
+  }
+
   function computeSajuFromProfile(p){
     // 새로고침 복원 등 state.res 가 없을 때 프로필만으로 다시 계산
     if (!p || !p.birth) return null;
@@ -1683,6 +1808,13 @@
       b.addEventListener('click', function(){ handleSend(b.getAttribute('data-q')); });
     });
     if (btnReport) btnReport.addEventListener('click', function(){ openPaywallPreview(); });
+    var sheet = document.getElementById('pricing-sheet');
+    if (sheet){
+      sheet.addEventListener('click', function(ev){ if (ev.target === sheet) closePricingSheet(); });
+      var sheetClose = document.getElementById('sheet-close');
+      if (sheetClose) sheetClose.addEventListener('click', closePricingSheet);
+    }
+    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closePricingSheet(); });
   }
 
   /* =====================================================================
@@ -1760,6 +1892,8 @@
     lunarToSolar: lunarToSolar,
     mockAnswer: mockAnswer,
     showPaywall: showPaywall,
+    openPricingSheet: openPricingSheet,
+    closePricingSheet: closePricingSheet,
     enterChat: enterChat,
     askServer: askServer,
     profileForApi: profileForApi,
