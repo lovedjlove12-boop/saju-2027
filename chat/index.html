@@ -165,6 +165,87 @@
   .pv-note{font-size:11px; color:var(--dim); margin:10px 0 0; line-height:1.55}
   .pv-note.warn{color:#E7B59A}
 
+  /* ---------- v4: 라이브 4기둥 프리뷰 · 오행 5색 막대 ---------- */
+  :root{ --el0:#6FC08A; --el1:#F07A5A; --el2:#E2B45E; --el3:#D6D0BF; --el4:#6F9BEA; }
+  .live-card{position:relative; overflow:hidden; margin-top:14px; padding:15px 13px 13px; border-color:var(--line2);
+    background:linear-gradient(170deg, rgba(231,201,141,.16), rgba(231,201,141,.04) 42%, rgba(255,255,255,.02));
+    box-shadow:0 20px 48px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.07);}
+  .live-card[hidden]{display:none}
+  .live-card.is-in{animation:liveIn .42s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes liveIn{from{opacity:0; transform:translateY(10px) scale(.985)} to{opacity:1; transform:none}}
+  .live-card::after{content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(440px 150px at 14% 0%, rgba(231,201,141,.16), transparent 72%)}
+  .live-top{position:relative; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+  .live-kicker{display:inline-flex; align-items:center; gap:7px; font-size:10.5px; font-weight:800; letter-spacing:.15em; color:var(--gold)}
+  .live-kicker i{width:6px; height:6px; border-radius:50%; background:var(--gold); animation:livePulse 1.8s ease-out infinite}
+  @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(231,201,141,.5)} 70%{box-shadow:0 0 0 8px rgba(231,201,141,0)} 100%{box-shadow:0 0 0 0 rgba(231,201,141,0)}}
+  .live-mbti-badge{font-family:var(--serif); font-size:11.5px; font-weight:700; letter-spacing:.14em; color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862); padding:3px 10px; border-radius:999px; white-space:nowrap}
+  .live-mbti-badge[hidden]{display:none}
+  .live-pillars{position:relative}
+  .live-pillars .pv-pillar{min-height:106px; padding:9px 3px 8px; display:flex; flex-direction:column; align-items:center}
+  .live-pillars .pv-pillar.unknown{min-height:106px}
+  .pv-pillars .p-row{display:flex; align-items:center; justify-content:center; gap:2px; margin-top:4px; width:100%; min-width:0}
+  .pv-pillars .p-ch{display:inline-flex; align-items:center; gap:2px; min-width:0}
+  .pv-pillars .p-ch .hz{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.1}
+  .pv-pillars .p-ch .ko{font-size:9px; color:var(--dim); line-height:1; margin-top:5px}
+  .pv-pillars .p-row .tg{font-size:9.5px; color:var(--gold); font-weight:700; white-space:nowrap; letter-spacing:-.02em; margin-left:1px}
+  .dot{display:inline-block; width:7px; height:7px; border-radius:50%; flex:0 0 auto; background:var(--dim)}
+  .dot.el-0{background:var(--el0); box-shadow:0 0 7px rgba(111,192,138,.6)}
+  .dot.el-1{background:var(--el1); box-shadow:0 0 7px rgba(240,122,90,.6)}
+  .dot.el-2{background:var(--el2); box-shadow:0 0 7px rgba(226,180,94,.6)}
+  .dot.el-3{background:var(--el3); box-shadow:0 0 7px rgba(214,208,191,.55)}
+  .dot.el-4{background:var(--el4); box-shadow:0 0 7px rgba(111,155,234,.6)}
+  .live-arche{position:relative; font-family:var(--serif); font-size:17px; font-weight:700; text-align:center; margin-top:11px; letter-spacing:-.01em; line-height:1.4}
+  .live-arche em{font-style:normal; color:var(--gold)}
+  .live-mbti{position:relative; display:flex; align-items:center; justify-content:center; gap:5px; margin-top:8px}
+  .live-mbti[hidden]{display:none}
+  .live-mbti .letter{width:24px; height:27px; border-radius:8px; display:grid; place-items:center; font-family:var(--serif); font-size:14px; font-weight:700; color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862); border:1px solid rgba(255,255,255,.25); box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .live-mbti .lab{font-size:10px; color:var(--dim); letter-spacing:.08em; margin-left:3px}
+  .live-elem-head{position:relative; display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:11px; padding-top:10px; border-top:1px dashed var(--line); font-size:10.5px; color:var(--dim); letter-spacing:.06em}
+  .live-elem-head b{color:var(--gold); font-weight:700; letter-spacing:0}
+  .elbars{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:8px; position:relative}
+  .elbar{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
+  .elbar .n{font-size:10.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1}
+  .elbar .trk{width:12px; height:30px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); display:flex; align-items:flex-end; overflow:hidden}
+  .elbar .trk i{display:block; width:100%; border-radius:999px; transition:height .38s cubic-bezier(.2,.8,.2,1)}
+  .elbar .trk i.el-0{background:var(--el0)} .elbar .trk i.el-1{background:var(--el1)} .elbar .trk i.el-2{background:var(--el2)} .elbar .trk i.el-3{background:var(--el3)} .elbar .trk i.el-4{background:var(--el4)}
+  .elbar .lbl{font-size:10px; color:var(--muted); font-weight:600; line-height:1}
+  .elbar .lbl small{font-family:var(--serif); font-size:9px; color:var(--dim); margin-left:1px}
+  .live-sub{position:relative; font-size:11px; color:var(--dim); text-align:center; margin:10px 0 0; line-height:1.55}
+  .live-sub b{color:var(--gold); font-weight:600}
+
+  /* ---------- v4: MBTI 4축 칩 ---------- */
+  .mbti-grid{display:flex; flex-direction:column; gap:5px}
+  .mbti-axis{display:grid; grid-template-columns:1fr 1fr; gap:5px}
+  .mbti-chip{font-family:inherit; font-size:11.5px; font-weight:600; color:var(--muted); background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1); padding:7px 5px; border-radius:11px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; transition:all .15s ease; min-height:38px}
+  .mbti-chip b{font-family:var(--serif); font-size:14.5px; font-weight:700; color:var(--ink); line-height:1}
+  .mbti-chip[aria-pressed="true"]{color:var(--gold); border-color:var(--line2); background:var(--gold-soft); box-shadow:inset 0 0 0 1px rgba(231,201,141,.18)}
+  .mbti-chip[aria-pressed="true"] b{color:var(--gold)}
+  .mbti-chip:active{transform:scale(.97)}
+
+  /* ---------- v4: 챗 상단 사주·오행 요약 카드 ---------- */
+  .sum-card{margin-top:10px; border:1px solid var(--line2); border-radius:18px; padding:11px 12px; background:linear-gradient(170deg, rgba(231,201,141,.14), rgba(231,201,141,.03) 45%, rgba(255,255,255,.02)); box-shadow:0 14px 32px rgba(0,0,0,.26)}
+  .sum-card[hidden]{display:none}
+  .sum-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .sum-id{min-width:0; display:flex; flex-direction:column; gap:2px}
+  .sum-arche{font-family:var(--serif); font-size:14.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sum-arche em{font-style:normal; color:var(--gold)}
+  .sum-sub{font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sum-actions{display:flex; gap:5px; flex:0 0 auto}
+  .sum-btn{font-family:inherit; font-size:11px; font-weight:700; color:var(--gold); background:rgba(231,201,141,.12); border:1px solid var(--line2); border-radius:999px; padding:5px 9px; cursor:pointer; white-space:nowrap}
+  .sum-btn:active{transform:scale(.96)}
+  .sum-body{margin-top:11px; padding-top:11px; border-top:1px dashed var(--line)}
+  .sum-body[hidden]{display:none}
+  .sum-pillars .pv-pillar{min-height:98px; padding:8px 3px 7px; display:flex; flex-direction:column; align-items:center}
+  .sum-mbti-row{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px}
+  .sum-mbti-row[hidden]{display:none}
+  .sum-mbti-label{font-size:10.5px; letter-spacing:.12em; color:var(--dim); font-weight:700}
+  .mbti-letters{display:inline-flex; gap:4px}
+  .mbti-letters span{width:22px; height:25px; border-radius:7px; display:grid; place-items:center; font-family:var(--serif); font-size:13px; font-weight:700; color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862)}
+  .sum-note{font-size:10.5px; color:var(--dim); text-align:center; margin:9px 0 0; line-height:1.6}
+  .btn-share-full{width:100%; margin-top:11px; font-family:inherit; font-size:12.5px; font-weight:800; color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862); border:0; border-radius:12px; padding:11px 12px; cursor:pointer; box-shadow:0 8px 20px rgba(207,168,98,.22)}
+  .btn-share-full:active{transform:translateY(1px)}
+  .btn-share-sheet{width:100%; margin-top:11px; font-family:inherit; font-size:12.5px; font-weight:700; color:var(--gold); background:rgba(231,201,141,.10); border:1px dashed var(--line2); border-radius:13px; padding:11px 12px; cursor:pointer}
+
   /* ---------- screens ---------- */
   .screen{display:none}
   .screen.active{display:block}
@@ -400,6 +481,20 @@
       <p>생년월일만 넣으면 만세력으로 사주를 뽑고, 2027 정미년의 흐름을 AI가 3~4줄로 답해드려요. 무료 질문은 2번!</p>
     </div>
 
+    <!-- v4: 실시간 개인화 4기둥 프리뷰 카드 (생년월일 8자리 완성 즉시 살아 움직임) -->
+    <div class="card live-card" id="live-card" hidden aria-live="polite">
+      <div class="live-top">
+        <span class="live-kicker"><i></i>LIVE · 내 사주 4기둥</span>
+        <span class="live-mbti-badge" id="live-mbti-badge" hidden></span>
+      </div>
+      <div class="pv-pillars live-pillars" id="live-pillars"></div>
+      <div class="live-arche" id="live-arche"></div>
+      <div class="live-mbti" id="live-mbti" hidden></div>
+      <div class="live-elem-head"><span>오행 균형</span><span id="live-elem-total"></span></div>
+      <div class="elbars" id="live-elbars"></div>
+      <p class="live-sub" id="live-sub"></p>
+    </div>
+
     <form class="card" id="saju-form" novalidate>
       <div class="form-title">
         <h2>내 생년월일 알려주기</h2>
@@ -446,6 +541,30 @@
         </div>
       </div>
 
+      <!-- v4: 선택형 MBTI 4글자 원탭 융합 (안 골라도 바로 시작 가능) -->
+      <div class="field">
+        <span class="field-label">MBTI 4글자 <span class="opt">선택 · 안 골라도 OK</span></span>
+        <div class="mbti-grid" id="mbti-chips" role="group" aria-label="MBTI 4글자 선택 (선택사항)">
+          <div class="mbti-axis" role="group" aria-label="에너지 E/I">
+            <button type="button" class="mbti-chip" data-axis="ei" data-val="E" aria-pressed="false"><b>E</b> 밖에서 충전</button>
+            <button type="button" class="mbti-chip" data-axis="ei" data-val="I" aria-pressed="false"><b>I</b> 혼자서 충전</button>
+          </div>
+          <div class="mbti-axis" role="group" aria-label="인식 S/N">
+            <button type="button" class="mbti-chip" data-axis="sn" data-val="S" aria-pressed="false"><b>S</b> 사실과 경험</button>
+            <button type="button" class="mbti-chip" data-axis="sn" data-val="N" aria-pressed="false"><b>N</b> 의미와 가능성</button>
+          </div>
+          <div class="mbti-axis" role="group" aria-label="판단 T/F">
+            <button type="button" class="mbti-chip" data-axis="tf" data-val="T" aria-pressed="false"><b>T</b> 논리와 기준</button>
+            <button type="button" class="mbti-chip" data-axis="tf" data-val="F" aria-pressed="false"><b>F</b> 마음과 관계</button>
+          </div>
+          <div class="mbti-axis" role="group" aria-label="생활 J/P">
+            <button type="button" class="mbti-chip" data-axis="jp" data-val="J" aria-pressed="false"><b>J</b> 계획대로</button>
+            <button type="button" class="mbti-chip" data-axis="jp" data-val="P" aria-pressed="false"><b>P</b> 그때그때</button>
+          </div>
+        </div>
+        <span class="hint">고른 <b>MBTI 4글자</b>는 사주와 엮어 풀이에만 쓰여요. MBTI 코드 4글자만 전달되고, 원본 생년월일·출생시간은 전송되지 않아요.</span>
+      </div>
+
       <div class="field">
         <span class="field-label">지금 가장 궁금한 것 <span class="opt">1개 선택</span></span>
         <div class="topics" id="topic-chips" role="group" aria-label="고민 분야">
@@ -465,10 +584,9 @@
 
     <p class="privacy-line" id="privacy-line">🔒 <b>생년월일·출생시간은 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다 (만세력 8글자만 전달)</b> · 무료 횟수 제한만 해시 키와 횟수로 최대 24시간 보관</p>
 
-    <!-- 간이 만세력 미리보기 -->
+    <!-- 2027 정미년 미리보기 (4기둥은 상단 라이브 카드에 표시) -->
     <div class="card pv-card" id="manse-preview" hidden>
-      <div class="sec-label">간이 만세력 미리보기</div>
-      <div class="pv-pillars" id="pv-pillars"></div>
+      <div class="sec-label">2027 정미년 미리보기</div>
       <p class="pv-sub" id="pv-sub"></p>
       <div class="pv-2027">
         <div class="pv-2027-top">
@@ -509,6 +627,30 @@
       <div class="profile-strip">
         <span id="profile-line">—</span>
         <button type="button" class="linkbtn" id="btn-reinput">다시 입력</button>
+      </div>
+    </div>
+
+    <!-- v4: 접기/펼치기 가능한 내 사주·오행 요약 카드 -->
+    <div class="sum-card" id="sum-card" hidden>
+      <div class="sum-head">
+        <div class="sum-id">
+          <span class="sum-arche" id="sum-arche"></span>
+          <span class="sum-sub" id="sum-sub"></span>
+        </div>
+        <div class="sum-actions">
+          <button type="button" class="sum-btn" id="btn-share-sum" aria-label="내 사주 요약 공유하기">⤴ 공유</button>
+          <button type="button" class="sum-btn" id="btn-sum-toggle" aria-expanded="false" aria-controls="sum-body">요약 ▾</button>
+        </div>
+      </div>
+      <div class="sum-body" id="sum-body" hidden>
+        <div class="pv-pillars sum-pillars" id="sum-pillars"></div>
+        <div class="sum-mbti-row" id="sum-mbti-row">
+          <span class="sum-mbti-label">MBTI</span>
+          <span class="mbti-letters" id="sum-mbti-letters"></span>
+        </div>
+        <div class="elbars" id="sum-elbars"></div>
+        <p class="sum-note" id="sum-note"></p>
+        <button type="button" class="btn-share-full" id="btn-share-sum-full">내 사주 요약 공유하기</button>
       </div>
     </div>
 
@@ -634,6 +776,7 @@
         <span class="plan-go">리틀리에서 바로 받기 →</span>
       </a>
     </div>
+    <button type="button" class="btn-share-sheet" id="btn-share-sheet">⤴ 내 사주 요약 공유하기</button>
     <p class="paywall-note">리틀리 결제 페이지로 이동 · 카카오페이·네이버페이·카드 즉시 결제<br>결제 후 48시간 이내 이메일로 PDF를 보내드려요</p>
   </div>
 </div>
@@ -657,6 +800,10 @@
   // 2회차 답변 마지막 문장 인라인 블러 토큰 — 프론트가 블러 칩(██월)으로 렌더
   var BLUR_TOKEN = '[[BLUR]]';
   var BLUR_TAIL = '실제로 가장 흐름이 크게 바뀌는 달은 [[BLUR]]월이에요.';
+  // v4: 공유 링크 · 일주 별명 · 천간 한글 독음
+  var SHARE_URL = 'https://lovedjlove12-boop.github.io/saju-2027/chat/';
+  var STEM_KO = ['갑','을','병','정','무','기','경','신','임','계'];
+  var DAY_NICKS = ['큰 나무','유연한 덩굴','한낮의 태양','어둠의 촛불','묵직한 산','너그러운 텃밭','단단한 칼','빛나는 보석','드넓은 바다','이슬비'];
   var IS_DEMO = !API_BASE || /YOUR_|REPLACE|example/i.test(API_BASE);
   var DEMO_SIM = (function(){ var m = /[?&]sim=([a-z_]+)/.exec(location.search); return m ? m[1] : ''; })();
 
@@ -984,6 +1131,7 @@
     clientId: '', used: 0, usedDay: '', profile: null, res: null,
     history: [], paywallShown: false, q3: '',
     cal: 's', gender: '', topic: '',
+    mbti: { ei: '', sn: '', tf: '', jp: '' }, sumExpanded: false,
     busy: false, cooldownUntil: 0,
     eventFlags: {}
   };
@@ -1125,6 +1273,181 @@
     computePreview();
   }
 
+  /* =====================================================================
+     v4 — 선택형 MBTI 4글자 · 라이브 4기둥 프리뷰 · 오행 5색 막대 · 공유
+     ===================================================================== */
+  function mbtiIsValid(code){ return /^[EI][SN][TF][JP]$/.test(String(code || '')); }
+  function mbtiCode(){
+    var m = state.mbti || {};
+    return (m.ei && m.sn && m.tf && m.jp) ? (m.ei + m.sn + m.tf + m.jp) : '';
+  }
+  function syncMbtiChips(){
+    $all('#mbti-chips .mbti-chip').forEach(function(b){
+      var ax = b.getAttribute('data-axis'), v = b.getAttribute('data-val');
+      b.setAttribute('aria-pressed', (state.mbti && state.mbti[ax] === v) ? 'true' : 'false');
+    });
+  }
+  function setMbti(axis, val){
+    if (!state.mbti || !(axis in state.mbti)) return;
+    state.mbti[axis] = (state.mbti[axis] === val) ? '' : val;
+    syncMbtiChips();
+    computePreview();
+  }
+  function setMbtiFromCode(code){
+    state.mbti = { ei: '', sn: '', tf: '', jp: '' };
+    var c = String(code || '');
+    if (mbtiIsValid(c)){ state.mbti.ei = c[0]; state.mbti.sn = c[1]; state.mbti.tf = c[2]; state.mbti.jp = c[3]; }
+    syncMbtiChips();
+  }
+  function kw2027Of(dm){
+    var parts = String((dm && dm.rel) || '').split('·');
+    return (parts[parts.length - 1] || '').trim();
+  }
+
+  function updatePrivacyNotice(profile){
+    var hasMbti = !!(profile && profile.mbti);
+    var core = '생년월일·출생시간은 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다 (만세력 8글자만 전달' + (hasMbti ? ' · MBTI 4글자' : '') + ')';
+    var pl = $('#privacy-line');
+    if (pl) pl.innerHTML = '🔒 <b>' + core + '</b> · 무료 횟수 제한만 해시 키와 횟수로 최대 24시간 보관';
+    var pn = $('#privacy-note');
+    if (pn && !IS_DEMO){
+      pn.textContent = (hasMbti ? '브라우저에서 만세력 8글자와 MBTI 4글자를 계산해 전송해요. ' : '브라우저에서 만세력 8글자만 계산해 전송해요. ') + core + '.';
+    }
+  }
+
+  function chHtml(elemIdx, han, ko){
+    return '<span class="p-ch"><i class="dot el-' + elemIdx + '" aria-hidden="true"></i><span class="hz">' + han + '</span><span class="ko">' + ko + '</span></span>';
+  }
+  /* 4기둥 — 시·일·월·연 순: 한자 + 오행 색 dot + 십성 */
+  function pillarsGridHtml(res){
+    var p = res.pillars, dayStem = res.dayStem;
+    var cols = [
+      { key: 'hour',  label: '시주', pr: p.hour,  isDay: false },
+      { key: 'day',   label: '일주', pr: p.day,   isDay: true },
+      { key: 'month', label: '월주', pr: p.month, isDay: false },
+      { key: 'year',  label: '연주', pr: p.year,  isDay: false }
+    ];
+    return cols.map(function(c, i){
+      if (!c.pr) return '<div class="pv-pillar unknown" data-pillar="hour">시간<br>미상</div>';
+      var stemGod = c.isDay ? '나' : tenGod(dayStem, c.pr.stem);
+      var branchGod = tenGod(dayStem, BRANCH_HIDDEN[c.pr.branch]);
+      return '<div class="pv-pillar' + (c.isDay ? ' day' : '') + '" data-pillar="' + c.key + '" style="--i:' + i + '">'
+        + '<span class="lab">' + c.label + '</span>'
+        + '<div class="p-row">' + chHtml(STEM_ELEM[c.pr.stem], STEMS[c.pr.stem], STEM_KO[c.pr.stem]) + '<span class="tg">' + stemGod + '</span></div>'
+        + '<div class="p-row">' + chHtml(BRANCH_ELEM[c.pr.branch], BRANCHES[c.pr.branch], BRANCH_KO[c.pr.branch]) + '<span class="tg">' + branchGod + '</span></div>'
+        + '</div>';
+    }).join('');
+  }
+  /* 오행 5색 미니 막대 (목·화·토·금·수 개수) */
+  function elementBarsHtml(res){
+    var html = '';
+    for (var e = 0; e < 5; e++){
+      var c = res.counts[e];
+      var pct = c === 0 ? 6 : Math.min(100, Math.max(18, Math.round(c / 4 * 100)));
+      html += '<div class="elbar" data-el="' + e + '" aria-label="' + ELEMENTS[e].ko + ' ' + c + '개">'
+        + '<span class="n">' + c + '</span>'
+        + '<span class="trk"><i class="el-' + e + '" style="height:' + pct + '%"></i></span>'
+        + '<span class="lbl">' + ELEMENTS[e].ko + '<small>' + ELEMENTS[e].han + '</small></span></div>';
+    }
+    return html;
+  }
+
+  function renderLiveCard(res, profile){
+    var card = $('#live-card');
+    if (!card) return;
+    var wasHidden = card.hidden;
+    card.hidden = false;
+    if (wasHidden){ card.classList.remove('is-in'); void card.offsetWidth; card.classList.add('is-in'); }
+    $('#live-pillars').innerHTML = pillarsGridHtml(res);
+    $('#live-arche').innerHTML = esc(profile.nick) + ' · <em>' + esc(profile.mbti || profile.kw2027) + '</em>';
+    var badge = $('#live-mbti-badge');
+    if (profile.mbti){ badge.hidden = false; badge.textContent = profile.mbti; } else { badge.hidden = true; badge.textContent = ''; }
+    var mrow = $('#live-mbti');
+    if (mrow){
+      if (profile.mbti){
+        mrow.hidden = false;
+        mrow.innerHTML = profile.mbti.split('').map(function(ch){ return '<span class="letter">' + ch + '</span>'; }).join('') + '<span class="lab">선택한 MBTI</span>';
+      } else { mrow.hidden = true; mrow.innerHTML = ''; }
+    }
+    $('#live-elbars').innerHTML = elementBarsHtml(res);
+    var totalChars = res.hasHour ? 8 : 6;
+    var need = ELEMENTS[res.needEl];
+    $('#live-elem-total').innerHTML = totalChars + '글자 · 부족 <b>' + need.ko + '(' + need.han + ')</b>';
+    var sub = '일간 <b>' + res.dm.han + ' ' + ELEMENTS[res.dm.elem].ko + '(' + res.dm.ko + ')</b>';
+    if (profile.mbti) sub += ' · MBTI <b>' + esc(profile.mbti) + '</b>';
+    sub += ' · 부족한 오행은 ' + need.ko + '(' + need.han + ') — ' + need.tip;
+    $('#live-sub').innerHTML = sub;
+  }
+  function hideLiveCard(){
+    var card = $('#live-card');
+    if (card){ card.hidden = true; card.classList.remove('is-in'); }
+    updatePrivacyNotice(null);
+  }
+
+  /* ---------- 바이럴 공유 ---------- */
+  function buildShareText(){
+    var p = state.profile;
+    if (!p) return '';
+    return (p.archetype || '2027 사주') + ' | ' + p.pillars + ' · 2027 정미년 AI 사주 무료 2번 물어보기 👉 ' + SHARE_URL;
+  }
+  function copyTextFallback(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  async function shareSaju(){
+    var text = buildShareText();
+    if (!text) return;
+    gcEvent('saju_share_click', '사주 요약 공유');
+    if (navigator.share){
+      try { await navigator.share({ title: '2027 정미년 AI 사주', text: text }); return; }
+      catch (e){ if (e && e.name === 'AbortError') return; }
+    }
+    var copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {}
+    }
+    if (!copied) copied = copyTextFallback(text);
+    toast(copied ? '사주 요약을 복사했어요! 친구에게 붙여넣어 보내보세요 💌' : '공유 문구를 복사하지 못했어요. 다시 한 번 눌러 주세요.');
+  }
+
+  /* ---------- 챗 상단 사주·오행 요약 카드 ---------- */
+  function applySumToggle(){
+    var body = $('#sum-body'), btn = $('#btn-sum-toggle');
+    if (!body || !btn) return;
+    body.hidden = !state.sumExpanded;
+    btn.textContent = state.sumExpanded ? '요약 ▴' : '요약 ▾';
+    btn.setAttribute('aria-expanded', state.sumExpanded ? 'true' : 'false');
+  }
+  function renderSummaryCard(p){
+    var card = $('#sum-card');
+    if (!card || !p) return;
+    var res = state.res;
+    if (!res) res = computeSajuFromProfile(p);
+    if (!res) return;
+    card.hidden = false;
+    $('#sum-arche').innerHTML = esc(p.nick) + ' · <em>' + esc(p.mbti || p.kw2027) + '</em>';
+    var dm = res.dm;
+    $('#sum-sub').textContent = dm.han + ' ' + ELEMENTS[dm.elem].ko + '(' + dm.ko + ') 일간 · ' + p.pillars;
+    $('#sum-pillars').innerHTML = pillarsGridHtml(res);
+    var mrow = $('#sum-mbti-row');
+    if (mrow){
+      if (p.mbti){
+        mrow.hidden = false;
+        $('#sum-mbti-letters').innerHTML = p.mbti.split('').map(function(ch){ return '<span>' + ch + '</span>'; }).join('');
+      } else { mrow.hidden = true; $('#sum-mbti-letters').innerHTML = ''; }
+    }
+    $('#sum-elbars').innerHTML = elementBarsHtml(res);
+    var need = ELEMENTS[res.needEl];
+    $('#sum-note').textContent = '일간 ' + dm.han + ' ' + ELEMENTS[dm.elem].ko + ' · 부족한 오행 ' + need.ko + '(' + need.han + ')은 ' + need.tip + '으로 보완해 보세요.';
+    applySumToggle();
+  }
+
   function parseYMD(v){
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
     if (!m) return null;
@@ -1142,25 +1465,25 @@
   function computePreview(){
     syncDateWrap();
     var raw = parseYMD(birthInput.value);
-    if (!raw){ previewEl.hidden = true; state.profile = null; return null; }
+    if (!raw){ previewEl.hidden = true; state.profile = null; hideLiveCard(); return null; }
     if (raw.y < 1900 || raw.y > 2026){
-      previewEl.hidden = true; state.profile = null;
+      previewEl.hidden = true; state.profile = null; hideLiveCard();
       return { error: '생년월일 형식이 올바르지 않아요. 1900~2026년 사이 날짜를 8자리로 입력해 주세요. (예: 19920828)' };
     }
     if (state.cal === 's' && !isValidYMD(raw)){
-      previewEl.hidden = true; state.profile = null;
+      previewEl.hidden = true; state.profile = null; hideLiveCard();
       return { error: '존재하지 않는 날짜예요. 생년월일 8자리를 다시 확인해 주세요. (예: 19920828)' };
     }
 
     var solar = raw;
     if (state.cal === 'l'){
       if (raw.m < 1 || raw.m > 12 || raw.d < 1 || raw.d > 30){
-        previewEl.hidden = true; state.profile = null;
+        previewEl.hidden = true; state.profile = null; hideLiveCard();
         return { error: '음력 날짜를 양력으로 바꾸지 못했어요. 윤달이거나 없는 날짜예요. 양력으로 다시 입력해 주세요.' };
       }
       var conv = lunarToSolar(raw.y, raw.m, raw.d);
       if (!conv){
-        previewEl.hidden = true; state.profile = null;
+        previewEl.hidden = true; state.profile = null; hideLiveCard();
         return { error: '음력 날짜를 양력으로 바꾸지 못했어요. 윤달이거나 없는 날짜예요. 양력으로 다시 입력해 주세요.' };
       }
       solar = conv;
@@ -1178,6 +1501,9 @@
     if (p.hour) pillarsArr.push(pillarText(p.hour));
 
     var luckyNum = dm.luckyMonth.m, careNum = dm.careMonth.m;
+    var mbtiNow = mbtiCode();
+    var nickNow = DAY_NICKS[res.dayStem];
+    var kwNow = kw2027Of(dm);
 
     var profile = {
       cal: state.cal,
@@ -1200,25 +1526,24 @@
       careMonth: careNum + '월 — ' + dm.careMonth.reason,
       luckyMonthNum: luckyNum,
       careMonthNum: careNum,
-      need: ELEMENTS[res.needEl].ko + '(' + ELEMENTS[res.needEl].han + ')'
+      need: ELEMENTS[res.needEl].ko + '(' + ELEMENTS[res.needEl].han + ')',
+      mbti: mbtiNow,
+      nick: nickNow,
+      kw2027: kwNow,
+      archetype: nickNow + ' · ' + (mbtiNow || kwNow)
     };
 
     state.profile = profile;
     state.res = res;
     renderPreview(res, profile, solar);
+    renderLiveCard(res, profile);
+    updatePrivacyNotice(profile);
     return profile;
   }
 
   function renderPreview(res, profile, solar){
     previewEl.hidden = false;
     var p = res.pillars, dm = res.dm;
-
-    function cell(label, pr, isDay){
-      if (!pr) return '<div class="pv-pillar unknown">시간<br>미상</div>';
-      return '<div class="pv-pillar' + (isDay ? ' day' : '') + '"><span class="lab">' + label + '</span><span class="hz">' + STEMS[pr.stem] + BRANCHES[pr.branch] + '</span></div>';
-    }
-    $('#pv-pillars').innerHTML =
-      cell('연주', p.year, false) + cell('월주', p.month, false) + cell('일주', p.day, true) + cell('시주', p.hour, false);
 
     $('#pv-sub').textContent = '사주년 ' + res.sajuYear + '년 · ' + TERMS[res.monthIdx].name + ' 이후 ' + BRANCH_KO[p.month.branch]
       + '월 · 일간 = ' + dm.han + ' ' + ELEMENTS[dm.elem].ko + '(' + dm.ko + ')';
@@ -1249,6 +1574,9 @@
   });
   $all('#topic-chips .topic-chip').forEach(function(b){
     b.addEventListener('click', function(){ setTopic(b.getAttribute('data-topic')); });
+  });
+  $all('#mbti-chips .mbti-chip').forEach(function(b){
+    b.addEventListener('click', function(){ setMbti(b.getAttribute('data-axis'), b.getAttribute('data-val')); });
   });
   function onBirthChange(){ formatBirthInput(); var r = computePreview(); showFormError(r && r.error ? r.error : ''); }
   birthInput.addEventListener('input', onBirthChange);
@@ -1310,7 +1638,7 @@
   }
 
   function greetingText(p){
-    var t = '안녕하세요! 2027 정미년, ' + p.dayMasterKo + ' 일간의 사주를 바탕으로 답해드릴게요.\n궁금한 걸 자유롭게 물어보세요. 무료 질문은 2번까지 가능해요.';
+    var t = '안녕하세요! 2027 정미년, ' + p.dayMasterKo + ' 일간' + (p.mbti ? ' · ' + p.mbti : '') + '의 사주를 바탕으로 답해드릴게요.\n궁금한 걸 자유롭게 물어보세요. 무료 질문은 2번까지 가능해요.';
     if (p.hourUnknown) t += ' (출생시간을 몰라 시주 없이 해석해요.)';
     return t;
   }
@@ -1404,7 +1732,7 @@
     var elemKo = ELEMENTS[DAY_MASTERS[idx].elem].ko;
     return p.dayMasterHan + ' ' + elemKo + '·' + p.dayMasterKo + ' · ' + p.birth
       + (p.hourUnknown ? ' · 시간 모름' : ' ' + pad2(p.hour) + ':' + pad2(p.minute))
-      + ' · ' + p.topic;
+      + ' · ' + p.topic + (p.mbti ? ' · ' + p.mbti : '');
   }
   function DAY_MASTERS_BY_HAN(han){
     for (var i = 0; i < DAY_MASTERS.length; i++) if (DAY_MASTERS[i].han === han) return i;
@@ -1472,6 +1800,8 @@
     if (!p){ showScreen('input'); return; }
 
     $('#profile-line').textContent = profileLineText(p);
+    renderSummaryCard(p);
+    updatePrivacyNotice(p);
 
     if (!state.history.length){
       state.history.push({ role: 'ai', text: greetingText(p), greet: true });
@@ -1587,6 +1917,7 @@
       pillars: p.pillars,
       gender: p.gender,
       topic: p.topic,
+      mbti: p.mbti || '',
       hourUnknown: p.hourUnknown
     };
   }
@@ -1808,6 +2139,12 @@
       b.addEventListener('click', function(){ handleSend(b.getAttribute('data-q')); });
     });
     if (btnReport) btnReport.addEventListener('click', function(){ openPaywallPreview(); });
+    var sumToggle = document.getElementById('btn-sum-toggle');
+    if (sumToggle) sumToggle.addEventListener('click', function(){ state.sumExpanded = !state.sumExpanded; applySumToggle(); });
+    ['btn-share-sum', 'btn-share-sum-full', 'btn-share-sheet'].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function(){ shareSaju(); });
+    });
     var sheet = document.getElementById('pricing-sheet');
     if (sheet){
       sheet.addEventListener('click', function(ev){ if (ev.target === sheet) closePricingSheet(); });
@@ -1834,6 +2171,7 @@
     }
     setGender(p.gender || '');
     if (p.topic){ state.topic = p.topic; $all('#topic-chips .topic-chip').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-topic') === state.topic ? 'true' : 'false'); }); }
+    setMbtiFromCode(p.mbti);
     computePreview();
   }
 
@@ -1855,6 +2193,8 @@
     state.history = saved.history || [];
     state.paywallShown = !!saved.paywallShown;
     state.q3 = saved.q3 || '';
+    syncMbtiChips();
+    updatePrivacyNotice(null);
 
     // 날이 바뀌었으면 무료 횟수 초기화 — 서버 리미트 TTL 24시간과 같은 정책(매일 자정 KST 리셋)
     if (saved.usedDay && saved.usedDay !== todayKST()){
@@ -1897,7 +2237,14 @@
     enterChat: enterChat,
     askServer: askServer,
     profileForApi: profileForApi,
-    DAY_MASTERS: DAY_MASTERS
+    DAY_MASTERS: DAY_MASTERS,
+    shareSaju: shareSaju,
+    buildShareText: buildShareText,
+    renderSummaryCard: renderSummaryCard,
+    setMbti: setMbti,
+    mbtiCode: mbtiCode,
+    pillarsGridHtml: pillarsGridHtml,
+    elementBarsHtml: elementBarsHtml
   };
 
   init();
