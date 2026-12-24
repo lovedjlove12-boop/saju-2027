@@ -469,12 +469,91 @@
     transition:opacity .18s ease, transform .18s ease; z-index:80; white-space:nowrap; max-width:92vw;
   }
   .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  /* ---------- v4.2: 모드 탭 (AI 사주 챗 / 좋은 날 달력) ---------- */
+  .mode-bar{display:flex; gap:4px; padding:4px; margin:10px 0 0; background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:15px}
+  .mode-btn{flex:1 1 0; min-width:0; font-family:inherit; font-size:13px; font-weight:700; color:var(--muted); background:transparent; border:1px solid transparent; padding:10px 6px; border-radius:11px; cursor:pointer; transition:all .15s ease; white-space:nowrap; min-height:42px}
+  .mode-btn[aria-pressed="true"]{color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862); border-color:rgba(255,255,255,.25); box-shadow:0 4px 14px rgba(207,168,98,.28)}
+  .mode-btn:active{transform:scale(.985)}
+
+  /* ---------- v4.2: 좋은 날 · 손없는 날 달력 ---------- */
+  .cal-card{padding:14px 12px 12px; margin-top:12px}
+  .cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+  .cal-nav{width:38px; height:38px; flex:0 0 38px; border-radius:12px; border:1px solid var(--line2); background:rgba(231,201,141,.08); color:var(--gold); font-size:22px; line-height:1; font-family:inherit; cursor:pointer; display:grid; place-items:center; padding:0 0 3px}
+  .cal-nav:disabled{opacity:.26; cursor:default}
+  .cal-nav:active:not(:disabled){transform:scale(.95)}
+  .cal-title{text-align:center; min-width:0}
+  .cal-title strong{display:block; font-family:var(--serif); font-size:19px; letter-spacing:.01em; line-height:1.25}
+  .cal-title span{display:block; font-size:10.5px; color:var(--dim); margin-top:1px; white-space:nowrap}
+  .cal-wk{display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin:1px 0 4px}
+  .cal-wk span{text-align:center; font-size:11px; color:var(--muted); font-weight:700; padding:2px 0}
+  .cal-wk .sun{color:#FF9A8A} .cal-wk .sat{color:#8FB8FF}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:3px}
+  .cal-blank{min-height:54px}
+  .cal-day{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:1px; min-height:54px; padding:5px 1px 4px; border-radius:11px; border:1px solid transparent; background:rgba(255,255,255,.035); color:var(--ink); font-family:inherit; cursor:pointer; transition:background .12s ease, border-color .12s ease, transform .1s ease}
+  .cal-day:active{transform:scale(.96)}
+  .cal-day .d-num{font-size:14.5px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums}
+  .cal-day .d-lun{font-size:9.5px; color:var(--dim); line-height:1.15; white-space:nowrap}
+  .cal-day.is-sun .d-num, .cal-day.is-holi .d-num{color:#FF9A8A}
+  .cal-day.is-sat .d-num{color:#8FB8FF}
+  .cal-day .d-badges{display:flex; gap:2px; align-items:center; justify-content:center; height:13px; margin-top:auto; max-width:100%; overflow:hidden}
+  .cal-day .d-badges i{font-style:normal; font-size:7.5px; font-weight:800; line-height:1; padding:2px 2.5px; border-radius:5px; white-space:nowrap; letter-spacing:-.02em}
+  .b-son{color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862)}
+  .b-star{color:var(--gold); background:rgba(231,201,141,.16); border:1px solid var(--line2)}
+  .b-chung{color:#FFB3A3; background:rgba(255,110,90,.14); border:1px solid rgba(255,120,100,.36)}
+  .b-holi{color:#FF9A8A; background:rgba(255,110,90,.10); border:1px solid rgba(255,120,100,.26)}
+  .cal-day.is-today::after{content:''; position:absolute; top:4px; right:4px; width:4px; height:4px; border-radius:50%; background:var(--gold)}
+  .cal-day.is-pick{background:linear-gradient(165deg, rgba(231,201,141,.20), rgba(231,201,141,.05)); border-color:var(--line2)}
+  .cal-day.is-dim{opacity:.45}
+  .cal-day.is-sel{border-color:var(--gold); background:linear-gradient(165deg, rgba(231,201,141,.30), rgba(231,201,141,.08)); box-shadow:0 6px 16px rgba(207,168,98,.22)}
+  .cal-legend{display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); font-size:9.5px; color:var(--dim); line-height:1.5}
+  .cal-legend span{display:inline-flex; align-items:center; gap:3px; white-space:nowrap}
+  .cal-legend i{font-style:normal; font-size:8px; font-weight:800; line-height:1; padding:2px 3px; border-radius:4px}
+  .cal-legend .lg-son{color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862)}
+  .cal-legend .lg-star{color:var(--gold); background:rgba(231,201,141,.16); border:1px solid var(--line2)}
+  .cal-legend .lg-chung{color:#FFB3A3; background:rgba(255,110,90,.14); border:1px solid rgba(255,120,100,.36)}
+  .cal-legend .lg-lun{color:var(--muted); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12)}
+  .cal-me{font-size:10.5px; color:var(--muted); margin:8px 0 0; line-height:1.55; text-align:center}
+  .cal-me b{color:var(--gold); font-weight:700}
+  .cal-filters{display:flex; gap:6px; margin-top:12px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:2px}
+  .cal-filters::-webkit-scrollbar{display:none}
+  .cal-filter{flex:0 0 auto; font-family:inherit; font-size:12px; font-weight:700; color:var(--muted); background:rgba(255,255,255,.045); border:1px solid var(--line); padding:8px 12px; border-radius:999px; cursor:pointer; white-space:nowrap; min-height:36px}
+  .cal-filter[aria-pressed="true"]{color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862); border-color:transparent; box-shadow:0 4px 12px rgba(207,168,98,.24)}
+  .cal-note{font-size:11px; color:var(--muted); line-height:1.6; margin:8px 0 0; padding:8px 11px; border-radius:12px; background:rgba(231,201,141,.06); border:1px solid rgba(231,201,141,.14)}
+  .cal-note b{color:var(--gold); font-weight:700}
+  .cal-detail{margin-top:12px; padding:15px 14px 14px}
+  .cal-detail[hidden]{display:none}
+  .cd-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:10px}
+  .cd-solar{display:block; font-family:var(--serif); font-size:18px; font-weight:700; line-height:1.3}
+  .cd-lunar{display:block; font-size:11px; color:var(--muted); margin-top:2px}
+  .cd-tags{display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-end; max-width:56%}
+  .cd-tag{font-size:9.5px; font-weight:800; padding:3px 6px; border-radius:999px; white-space:nowrap}
+  .cd-tag.son{color:#1A1305; background:linear-gradient(135deg,#F4DDA9,#CFA862)}
+  .cd-tag.star{color:var(--gold); border:1px solid var(--line2); background:var(--gold-soft)}
+  .cd-tag.chung{color:#FFB3A3; border:1px solid rgba(255,120,100,.36); background:rgba(255,110,90,.12)}
+  .cd-tag.holi{color:#FF9A8A; border:1px solid rgba(255,120,100,.26); background:rgba(255,110,90,.08)}
+  .cd-tag.today{color:#9FC4FF; border:1px solid rgba(120,170,255,.35); background:rgba(90,140,255,.12)}
+  .cd-rows{border-top:1px solid rgba(255,255,255,.07)}
+  .cd-row{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:12px; line-height:1.55}
+  .cd-row[hidden]{display:none}
+  .cd-row > span{flex:0 0 60px; color:var(--dim); font-weight:700; font-size:11px; padding-top:1px}
+  .cd-row > b{flex:1 1 auto; min-width:0; font-weight:600; color:var(--ink); overflow-wrap:anywhere}
+  .cd-row > b.warn{color:#FFB3A3}
+  .cd-row > b.good{color:var(--gold)}
+  .cd-ask{font-size:14px; padding:14px 12px; border-radius:14px; margin-top:12px}
+  .cal-foot{margin-top:16px; padding:12px 4px 0; border-top:1px solid rgba(255,255,255,.07); font-size:10.5px; color:var(--dim); line-height:1.65; text-align:center}
 </style>
 </head>
 <body>
 <div class="stars" id="stars" aria-hidden="true"></div>
 
 <div class="wrap">
+
+  <!-- v4.2: 모드 탭 — AI 사주 챗 / 좋은 날 · 손없는 날 달력 -->
+  <div class="mode-bar" id="mode-bar" role="group" aria-label="화면 전환">
+    <button type="button" class="mode-btn" id="tab-chat" data-mode="chat" aria-pressed="true">AI 사주 챗</button>
+    <button type="button" class="mode-btn" id="tab-calendar" data-mode="calendar" aria-pressed="false">좋은 날 달력</button>
+  </div>
 
   <!-- ================= 1단계: 정보 입력 ================= -->
   <section id="screen-input" class="screen active" aria-label="정보 입력">
@@ -759,6 +838,66 @@
       <button type="button" class="btn-ghost" id="btn-closed-back" style="margin-top:9px">← 처음으로 돌아가기</button>
       <p class="micro">무료 질문은 매일 자정(KST)에 다시 열려요 · 오늘은 이미 많은 분이 다녀갔어요</p>
     </div>
+  </section>
+
+  <!-- ================= v4.2: 좋은 날 · 손없는 날 달력 ================= -->
+  <section id="screen-calendar" class="screen" aria-label="좋은 날 · 손없는 날 달력">
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">吉日</span>
+        <div><strong>좋은 날 달력</strong><small>손없는 날 · 2026.12 – 2027.12</small></div>
+      </div>
+      <span class="pill">전통 달력</span>
+    </header>
+
+    <div class="card cal-card">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+        <div class="cal-title">
+          <strong id="cal-month-title">2026년 12월</strong>
+          <span id="cal-month-sub">음력 2026년 11월</span>
+        </div>
+        <button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-wk" aria-hidden="true">
+        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+      </div>
+      <div class="cal-grid" id="cal-grid" role="group" aria-label="월별 날짜"></div>
+      <div class="cal-legend" aria-hidden="true">
+        <span><i class="lg lg-son">손</i> 손없는 날</span>
+        <span><i class="lg lg-star">★</i> 내 사주 상생일</span>
+        <span><i class="lg lg-chung">!</i> 일지·띠와 충</span>
+        <span><i class="lg lg-lun">1</i> 음력 날짜</span>
+      </div>
+      <p class="cal-me" id="cal-me"></p>
+    </div>
+
+    <div class="cal-filters" id="cal-filters" role="group" aria-label="용도별 필터">
+      <button type="button" class="cal-filter" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" class="cal-filter" data-filter="move" aria-pressed="false">이사·계약</button>
+      <button type="button" class="cal-filter" data-filter="date" aria-pressed="false">데이트·약속</button>
+      <button type="button" class="cal-filter" data-filter="travel" aria-pressed="false">여행·출발</button>
+    </div>
+    <p class="cal-note" id="cal-note"></p>
+
+    <div class="card cal-detail" id="cal-detail" hidden>
+      <div class="cd-head">
+        <div>
+          <span class="cd-solar" id="cd-solar">—</span>
+          <span class="cd-lunar" id="cd-lunar">—</span>
+        </div>
+        <div class="cd-tags" id="cd-tags"></div>
+      </div>
+      <div class="cd-rows">
+        <div class="cd-row"><span>일진</span><b id="cd-ganji">—</b></div>
+        <div class="cd-row"><span>손없는 날</span><b id="cd-son">—</b></div>
+        <div class="cd-row" id="cd-holiday-row" hidden><span>공휴일</span><b id="cd-holiday">—</b></div>
+        <div class="cd-row"><span>내 사주</span><b id="cd-me">—</b></div>
+      </div>
+      <button type="button" class="btn-gold cd-ask" id="cd-ask">이 날 운세 AI에게 물어보기 →</button>
+    </div>
+
+    <p class="cal-foot">손없는 날(음력 9·10·19·20·29·30일)과 상생·충 표시는 전통 달력·명리학 관습을 바탕으로 한 재미·참고용 정보예요. 중요한 계약·의료·투자 판단의 근거로 삼지 마세요.<br>음력·공휴일: 한국천문연구원 2027년 월력요항 기준 (KST)</p>
   </section>
 
 </div>
@@ -1143,6 +1282,7 @@
     history: [], paywallShown: false, q3: '',
     cal: 's', gender: '', topic: '',
     mbti: { ei: '', sn: '', tf: '', jp: '' }, sumExpanded: false,
+    aiScreen: 'input', pendingQ: '',
     busy: false, cooldownUntil: 0,
     eventFlags: {}
   };
@@ -1196,6 +1336,409 @@
     if (state.eventFlags[name]) return;
     state.eventFlags[name] = true;
     gcEvent(name, title);
+  }
+
+  /* =====================================================================
+     v4.2 — 좋은 날 · 손없는 날 달력 (2026.12 ~ 2027.12)
+     · 음력: 한국천문연구원(KASI) 2027년 월력요항·삭(KST)으로 검증한
+       2026~2027 음력 월 초하루 테이블 (윤달 없음)
+     · 일진: 만세력과 같은 JDN 식 — KASI 일진(2027년 음력 월초 12개) 대조 확인
+     · 공휴일: 2027년 월력요항(대체공휴일 포함) + 2026-12-25 기독탄신일
+     ===================================================================== */
+  var CAL_MIN = { y: 2026, m: 12 };
+  var CAL_MAX = { y: 2027, m: 12 };
+  // [양력 연, 월, 일(음력 초하루), 음력 연, 음력 월] — 다음 줄 시작일까지가 그 달 길이
+  var LUNAR_MONTH_STARTS = [
+    [2026, 11, 9,  2026, 10],
+    [2026, 12, 9,  2026, 11],
+    [2027,  1, 8,  2026, 12],
+    [2027,  2, 7,  2027,  1],
+    [2027,  3, 8,  2027,  2],
+    [2027,  4, 7,  2027,  3],
+    [2027,  5, 6,  2027,  4],
+    [2027,  6, 5,  2027,  5],
+    [2027,  7, 4,  2027,  6],
+    [2027,  8, 2,  2027,  7],
+    [2027,  9, 1,  2027,  8],
+    [2027,  9, 30, 2027,  9],
+    [2027, 10, 29, 2027, 10],
+    [2027, 11, 28, 2027, 11],
+    [2027, 12, 28, 2027, 12],
+    [2028,  1, 27, 2028,  1]   // 2027년 12월 길이 계산용 다음 달 경계
+  ];
+
+  var HOLIDAYS = {
+    '2026-12-25': { name:'기독탄신일', short:'성탄' },
+    '2027-01-01': { name:'1월 1일', short:'신정' },
+    '2027-02-06': { name:'설날 연휴', short:'설' },
+    '2027-02-07': { name:'설날', short:'설날' },
+    '2027-02-08': { name:'설날 연휴', short:'설' },
+    '2027-02-09': { name:'대체공휴일(설날)', short:'대체' },
+    '2027-03-01': { name:'3·1절', short:'삼일' },
+    '2027-05-01': { name:'노동절', short:'노동' },
+    '2027-05-03': { name:'대체공휴일(노동절)', short:'대체' },
+    '2027-05-05': { name:'어린이날', short:'어린' },
+    '2027-05-13': { name:'부처님 오신 날', short:'부처' },
+    '2027-06-06': { name:'현충일', short:'현충' },
+    '2027-07-17': { name:'제헌절', short:'제헌' },
+    '2027-07-19': { name:'대체공휴일(제헌절)', short:'대체' },
+    '2027-08-15': { name:'광복절', short:'광복' },
+    '2027-08-16': { name:'대체공휴일(광복절)', short:'대체' },
+    '2027-09-14': { name:'추석 연휴', short:'추석' },
+    '2027-09-15': { name:'추석', short:'추석' },
+    '2027-09-16': { name:'추석 연휴', short:'추석' },
+    '2027-10-03': { name:'개천절', short:'개천' },
+    '2027-10-04': { name:'대체공휴일(개천절)', short:'대체' },
+    '2027-10-09': { name:'한글날', short:'한글' },
+    '2027-10-11': { name:'대체공휴일(한글날)', short:'대체' },
+    '2027-12-25': { name:'기독탄신일', short:'성탄' },
+    '2027-12-27': { name:'대체공휴일(기독탄신일)', short:'대체' }
+  };
+  var DOW_KO = ['일','월','화','수','목','금','토'];
+  var SON_DAYS = { 9:1, 10:1, 19:1, 20:1, 29:1, 30:1 };
+
+  var CAL_FILTERS = {
+    all: { label:'전체',
+      note:'<b>손</b>은 손없는 날(음력 9·10·19·20·29·30일), <b>★</b>은 내 사주와 상생일, <b>!</b>는 내 일지·띠와 충하는 날이에요. 전통 달력 참고용이에요.' },
+    move: { label:'이사·계약',
+      note:'<b>손없는 날</b>(음력 9·10·19·20·29·30일)은 전통적으로 이사·계약에 손이 없는 날로 골라요. 내 일지·띠와 충하는 날은 피해 보세요. 전통 달력 참고용이에요.' },
+    date: { label:'데이트·약속',
+      note:'내 일간을 생해주거나 내 일지와 육합(六合)하는 <b>★ 상생일</b>을 모았어요. 충하는 날은 약속을 한 번 더 확인해요. 전통 달력 참고용이에요.' },
+    travel: { label:'여행·출발',
+      note:'출발일은 충(沖)을 피하고 <b>★ 상생일</b>·공휴일을 골라보세요. 전통 달력 참고용이에요.' }
+  };
+
+  function cmpYM(y1, m1, y2, m2){ return (y1 - y2) * 12 + (m1 - m2); }
+  function calKey(y, m, d){ return y + '-' + pad2(m) + '-' + pad2(d); }
+  function parseCalKey(k){
+    var mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || '');
+    return mm ? { y:+mm[1], m:+mm[2], d:+mm[3], key:k } : null;
+  }
+  function solarToLunarYMD(y, m, d){
+    var jd = jdnFromYMD(y, m, d);
+    for (var i = 0; i < LUNAR_MONTH_STARTS.length - 1; i++){
+      var s = LUNAR_MONTH_STARTS[i], n = LUNAR_MONTH_STARTS[i + 1];
+      var sjd = jdnFromYMD(s[0], s[1], s[2]);
+      var njd = jdnFromYMD(n[0], n[1], n[2]);
+      if (jd >= sjd && jd < njd){
+        return { ly:s[3], lm:s[4], ld:jd - sjd + 1, len:njd - sjd, leap:false };
+      }
+    }
+    return null;
+  }
+  function calGanji(y, m, d){
+    var idx = mod(jdnFromYMD(y, m, d) + 49, 60);
+    return { idx:idx, stem:idx % 10, branch:idx % 12,
+      han:STEMS[idx % 10] + BRANCHES[idx % 12], ko:STEM_KO[idx % 10] + BRANCH_KO[idx % 12] };
+  }
+  function mySajuRef(){
+    var res = state.res || (state.profile ? computeSajuFromProfile(state.profile) : null);
+    if (!res) return null;
+    return { dayBranch:res.pillars.day.branch, yearBranch:res.pillars.year.branch, dayStem:res.dayStem };
+  }
+  /* 내 사주와의 관계 — 충(沖): 일진 지지가 내 일지(배우자·내 자리) 또는 띠(연지)와 6칸 차이
+     상생일(★): 충이 아니고 [일진 천간·지지가 내 일간을 생(生) / 일진 지지가 내 일지와 육합(六合)] */
+  function sajuRelation(g){
+    var me = mySajuRef();
+    if (!me) return null;
+    var chungDay = mod(g.branch - me.dayBranch, 12) === 6;
+    var chungYear = mod(g.branch - me.yearBranch, 12) === 6;
+    var yukhap = (g.branch + me.dayBranch) % 12 === 1;
+    var stemBirth = genOf(STEM_ELEM[g.stem]) === STEM_ELEM[me.dayStem];
+    var branchBirth = genOf(BRANCH_ELEM[g.branch]) === STEM_ELEM[me.dayStem];
+    var chung = chungDay || chungYear;
+    return { me:me, chung:chung, chungDay:chungDay, chungYear:chungYear,
+      yukhap:yukhap, stemBirth:stemBirth, branchBirth:branchBirth,
+      star: !chung && (yukhap || stemBirth || branchBirth) };
+  }
+  function dayInfo(y, m, d){
+    var key = calKey(y, m, d);
+    var lunar = solarToLunarYMD(y, m, d);
+    var g = calGanji(y, m, d);
+    var rel = sajuRelation(g);
+    var hol = HOLIDAYS[key] || null;
+    var dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    var son = !!(lunar && SON_DAYS[lunar.ld]);
+    return { y:y, m:m, d:d, key:key, dow:dow, dowKo:DOW_KO[dow], lunar:lunar, ganji:g, rel:rel,
+      holiday:hol, son:son, today:key === todayKST() };
+  }
+  function isCalPick(info, filter){
+    var rel = info.rel;
+    var chung = rel ? rel.chung : false;
+    if (filter === 'move') return info.son && !chung;
+    if (filter === 'date') return rel ? rel.star : (info.dow === 0 || info.dow === 6);
+    if (filter === 'travel') return rel ? (!chung && (rel.star || !!info.holiday)) : (!!info.holiday || info.dow === 0 || info.dow === 6);
+    return false;
+  }
+
+  var calState = { y:2027, m:1, sel:null, filter:'all' };
+  (function initCalState(){
+    var tp = parseCalKey(todayKST());
+    if (tp && cmpYM(tp.y, tp.m, CAL_MIN.y, CAL_MIN.m) >= 0 && cmpYM(tp.y, tp.m, CAL_MAX.y, CAL_MAX.m) <= 0){
+      calState.y = tp.y; calState.m = tp.m; calState.sel = tp.key;
+    } else {
+      calState.y = CAL_MAX.y; calState.m = CAL_MAX.m; calState.sel = null;
+    }
+  })();
+
+  function syncModeTabs(mode){
+    var tChat = $('#tab-chat'), tCal = $('#tab-calendar');
+    if (tChat) tChat.setAttribute('aria-pressed', mode === 'chat' ? 'true' : 'false');
+    if (tCal) tCal.setAttribute('aria-pressed', mode === 'calendar' ? 'true' : 'false');
+  }
+  function goMode(mode){
+    if (mode === 'calendar'){
+      gcEventOnce('saju_calendar_open', '좋은 날 달력 열기');
+      renderCalendar();
+      renderDetail();
+      showScreen('calendar');
+      return;
+    }
+    var target = state.aiScreen || 'input';
+    if (target === 'calendar') target = 'input';
+    showScreen(target);
+  }
+
+  function renderNote(){
+    var el = $('#cal-note');
+    if (!el) return;
+    var f = CAL_FILTERS[calState.filter] || CAL_FILTERS.all;
+    var extra = '';
+    if (calState.filter !== 'all' && !mySajuRef()){
+      if (calState.filter === 'date') extra = ' 생년월일을 넣으면 ★ 상생일이 표시돼요 — 지금은 주말을 모았어요.';
+      else if (calState.filter === 'travel') extra = ' 생년월일을 넣으면 ★ 상생일·충(沖)까지 표시돼요 — 지금은 주말·공휴일을 모았어요.';
+      else extra = ' 생년월일을 넣으면 충(沖)하는 날을 피해 고를 수 있어요.';
+    }
+    el.innerHTML = '<b>' + f.label + '</b> · ' + f.note + extra;
+  }
+
+  function renderCalendar(){
+    var grid = $('#cal-grid');
+    if (!grid) return;
+    if (cmpYM(calState.y, calState.m, CAL_MIN.y, CAL_MIN.m) < 0){ calState.y = CAL_MIN.y; calState.m = CAL_MIN.m; }
+    if (cmpYM(calState.y, calState.m, CAL_MAX.y, CAL_MAX.m) > 0){ calState.y = CAL_MAX.y; calState.m = CAL_MAX.m; }
+
+    $('#cal-month-title').textContent = calState.y + '년 ' + calState.m + '월';
+    var daysInMonth = new Date(Date.UTC(calState.y, calState.m, 0)).getUTCDate();
+    var first = dayInfo(calState.y, calState.m, 1);
+    var last = dayInfo(calState.y, calState.m, daysInMonth);
+    var sub = '';
+    if (first.lunar && last.lunar){
+      if (first.lunar.ly === last.lunar.ly && first.lunar.lm === last.lunar.lm){
+        sub = '음력 ' + first.lunar.ly + '년 ' + first.lunar.lm + '월';
+      } else {
+        sub = '음력 ' + first.lunar.ly + '.' + pad2(first.lunar.lm) + ' – ' + last.lunar.ly + '.' + pad2(last.lunar.lm);
+      }
+    } else sub = '음력 정보 없음';
+    $('#cal-month-sub').textContent = sub;
+
+    $('#cal-prev').disabled = cmpYM(calState.y, calState.m, CAL_MIN.y, CAL_MIN.m) <= 0;
+    $('#cal-next').disabled = cmpYM(calState.y, calState.m, CAL_MAX.y, CAL_MAX.m) >= 0;
+
+    var me = mySajuRef();
+    var meEl = $('#cal-me');
+    if (meEl){
+      if (me){
+        meEl.innerHTML = '내 사주 기준 · 일지 <b>' + BRANCHES[me.dayBranch] + '</b> · 띠 <b>' + BRANCHES[me.yearBranch] + '</b> · 일간 <b>' + STEMS[me.dayStem] + '(' + ELEMENTS[STEM_ELEM[me.dayStem]].ko + ')</b> — ★ 상생일과 ! 충을 표시했어요.';
+      } else {
+        meEl.innerHTML = '생년월일을 넣으면 내 일지·띠와 충하는 날(<b>!</b>)과 상생일(<b>★</b>)이 달력에 표시돼요.';
+      }
+    }
+
+    var html = '';
+    for (var b = 0; b < first.dow; b++) html += '<span class="cal-blank" aria-hidden="true"></span>';
+    for (var d = 1; d <= daysInMonth; d++){
+      var info = dayInfo(calState.y, calState.m, d);
+      var cls = ['cal-day'];
+      if (info.dow === 0) cls.push('is-sun');
+      else if (info.dow === 6) cls.push('is-sat');
+      if (info.holiday) cls.push('is-holi');
+      if (info.today) cls.push('is-today');
+      if (info.key === calState.sel) cls.push('is-sel');
+      if (calState.filter !== 'all'){
+        if (isCalPick(info, calState.filter)) cls.push('is-pick'); else cls.push('is-dim');
+      }
+
+      var badges = [];
+      if (info.son) badges.push('<i class="b-son">손</i>');
+      if (info.rel && info.rel.star) badges.push('<i class="b-star">★</i>');
+      if (info.rel && info.rel.chung) badges.push('<i class="b-chung">!</i>');
+      if (info.holiday && badges.length < 2) badges.push('<i class="b-holi">' + esc(info.holiday.short) + '</i>');
+      var badgesHtml = badges.join('');
+
+      var lunTxt = info.lunar ? (info.lunar.ld === 1 ? info.lunar.lm + '월' : String(info.lunar.ld)) : '';
+      var label = info.y + '년 ' + info.m + '월 ' + info.d + '일 ' + info.dowKo + '요일';
+      if (info.lunar) label += ', 음력 ' + info.lunar.lm + '월 ' + info.lunar.ld + '일';
+      if (info.holiday) label += ', ' + info.holiday.name;
+      if (info.son) label += ', 손없는 날';
+      if (info.rel && info.rel.star) label += ', 내 사주 상생일';
+      if (info.rel && info.rel.chung) label += ', 내 일지·띠와 충';
+
+      html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + info.key + '" aria-label="' + esc(label) + '" aria-pressed="' + (info.key === calState.sel ? 'true' : 'false') + '">'
+        + '<span class="d-num">' + d + '</span>'
+        + '<span class="d-lun" aria-hidden="true">' + esc(lunTxt) + '</span>'
+        + '<span class="d-badges" aria-hidden="true">' + badgesHtml + '</span>'
+        + '</button>';
+    }
+    grid.innerHTML = html;
+    renderNote();
+  }
+
+  function renderDetail(){
+    var card = $('#cal-detail');
+    if (!card) return;
+    var p = parseCalKey(calState.sel);
+    if (!p){ card.hidden = true; return; }
+    var info = dayInfo(p.y, p.m, p.d);
+    if (!info.lunar){ card.hidden = true; return; }
+    card.hidden = false;
+
+    $('#cd-solar').textContent = p.y + '년 ' + p.m + '월 ' + p.d + '일 (' + info.dowKo + ')';
+    $('#cd-lunar').textContent = '음력 ' + info.lunar.ly + '년 ' + info.lunar.lm + '월 ' + info.lunar.ld + '일' + (info.lunar.ld === 1 ? ' (초하루)' : '');
+
+    var tags = '';
+    if (info.today) tags += '<span class="cd-tag today">오늘</span>';
+    if (info.holiday) tags += '<span class="cd-tag holi">' + esc(info.holiday.name) + '</span>';
+    if (info.son) tags += '<span class="cd-tag son">손없는 날</span>';
+    if (info.rel && info.rel.star) tags += '<span class="cd-tag star">★ 상생일</span>';
+    if (info.rel && info.rel.chung) tags += '<span class="cd-tag chung">! 충</span>';
+    $('#cd-tags').innerHTML = tags;
+
+    var g = info.ganji;
+    var gjTxt = g.han + '일 (' + g.ko + '일) · 천간 ' + STEMS[g.stem] + '(' + ELEMENTS[STEM_ELEM[g.stem]].ko + ') · 지지 ' + BRANCHES[g.branch] + '(' + ELEMENTS[BRANCH_ELEM[g.branch]].ko + ')';
+    var me = info.rel ? info.rel.me : null;
+    if (me){
+      gjTxt += ' · 내 일간 기준 ' + tenGod(me.dayStem, g.stem) + '/' + tenGod(me.dayStem, BRANCH_HIDDEN[g.branch]);
+    }
+    $('#cd-ganji').textContent = gjTxt;
+
+    var sonEl = $('#cd-son');
+    if (info.son){
+      sonEl.textContent = '맞아요 — 음력 ' + info.lunar.ld + '일, 손없는 날이에요.';
+      sonEl.className = 'good';
+    } else {
+      sonEl.textContent = '아니에요 — 음력 ' + info.lunar.ld + '일 (음력 9·10·19·20·29·30일이 손없는 날)';
+      sonEl.className = '';
+    }
+
+    var hRow = $('#cd-holiday-row');
+    if (info.holiday){ hRow.hidden = false; $('#cd-holiday').textContent = info.holiday.name; }
+    else hRow.hidden = true;
+
+    var meEl = $('#cd-me');
+    if (!info.rel){
+      meEl.className = '';
+      meEl.textContent = '생년월일을 입력하면 내 일지(배우자·내 자리)와 띠와 충(沖)하는 날, 상생일(★)을 여기서 바로 보여드려요.';
+    } else {
+      var r = info.rel;
+      if (r.chung){
+        var parts = [];
+        if (r.chungDay) parts.push('내 일지 ' + BRANCHES[r.me.dayBranch] + '(배우자·내 자리)');
+        if (r.chungYear) parts.push('내 띠 ' + BRANCHES[r.me.yearBranch] + '(연지)');
+        meEl.className = 'warn';
+        meEl.textContent = parts.join(' · ') + '와 충(沖)하는 날이에요 — 계약·이사·큰 약속은 한 번 더 확인하세요.';
+      } else if (r.star){
+        var why = [];
+        if (r.stemBirth) why.push('일진 천간 ' + STEMS[g.stem] + '(' + ELEMENTS[STEM_ELEM[g.stem]].ko + ')이 내 일간 ' + STEMS[r.me.dayStem] + '(' + ELEMENTS[STEM_ELEM[r.me.dayStem]].ko + ')을 생해줘요');
+        if (r.branchBirth) why.push('일진 지지 ' + BRANCHES[g.branch] + '(' + ELEMENTS[BRANCH_ELEM[g.branch]].ko + ')이 내 일간 ' + STEMS[r.me.dayStem] + '을 생해줘요');
+        if (r.yukhap) why.push('일진 지지 ' + BRANCHES[g.branch] + '이 내 일지 ' + BRANCHES[r.me.dayBranch] + '와 육합(六合)이에요');
+        meEl.className = 'good';
+        meEl.textContent = '충 없음 · 상생일 ★ — ' + why.join(' / ') + '.';
+      } else {
+        meEl.className = '';
+        meEl.textContent = '충 없음 · 상생일은 아니에요. (기준: 내 일지 ' + BRANCHES[r.me.dayBranch] + ' · 띠 ' + BRANCHES[r.me.yearBranch] + ' · 일간 ' + STEMS[r.me.dayStem] + ')';
+      }
+    }
+  }
+
+  function buildDateQuestion(key){
+    var p = parseCalKey(key); if (!p) return '';
+    var info = dayInfo(p.y, p.m, p.d);
+    if (!info.lunar) return '';
+    var lun = '음력 ' + info.lunar.lm + '월 ' + info.lunar.ld + '일';
+    var tail = calState.filter === 'move' ? '이사하기 좋은 날인지 알려줘.'
+      : calState.filter === 'date' ? '데이트·약속하기 좋은 날인지 알려줘.'
+      : calState.filter === 'travel' ? '여행 출발하기 좋은 날인지 알려줘.'
+      : '이 날 운세와 조심할 점 알려줘.';
+    return p.y + '년 ' + p.m + '월 ' + p.d + '일(' + info.dowKo + ') ' + lun + ', 일진 ' + info.ganji.han + '일. ' + tail;
+  }
+  function applyPendingQ(){
+    if (!state.pendingQ || !qInput) return;
+    qInput.value = state.pendingQ;
+    state.pendingQ = '';
+    updateCount();
+    if (typeof clearQError === 'function') clearQError();
+    toast(state.paywallShown ? '질문은 채워뒀어요 — 무료 질문을 다 써서, 위 잠금 해제 카드에서 이어 확인할 수 있어요' : '질문을 채워뒀어요 — 보내기만 누르면 돼요');
+  }
+  function askSelectedDate(){
+    if (!calState.sel) return;
+    var q = buildDateQuestion(calState.sel);
+    if (!q) return;
+    state.pendingQ = q;
+    gcEvent('saju_cal_ask_click', '달력 날짜 → AI 질문 프리필');
+    if (!state.profile){
+      showScreen('input');
+      toast('생년월일을 넣고 시작하면 이 질문을 채워드려요');
+      return;
+    }
+    if (state.aiScreen === 'closed'){
+      showScreen('closed');
+      toast('오늘은 무료 질문이 마감돼서 내일 다시 물어볼 수 있어요');
+      return;
+    }
+    if (state.aiScreen !== 'chat') enterChat(false);
+    else showScreen('chat');
+    applyPendingQ();
+  }
+  function scrollDetailIntoView(){
+    var el = $('#cal-detail');
+    if (!el || el.hidden) return;
+    var rect = el.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight - 10){
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.bottom - window.innerHeight + 14), behavior:'smooth' });
+    }
+  }
+
+  function wireCalendar(){
+    var tChat = $('#tab-chat'), tCal = $('#tab-calendar');
+    if (tChat) tChat.addEventListener('click', function(){ goMode('chat'); });
+    if (tCal) tCal.addEventListener('click', function(){ goMode('calendar'); });
+    var prev = $('#cal-prev'), next = $('#cal-next');
+    function shift(delta){
+      var mi = (calState.y * 12 + (calState.m - 1)) + delta;
+      var ny = Math.floor(mi / 12), nm = (mi % 12) + 1;
+      if (cmpYM(ny, nm, CAL_MIN.y, CAL_MIN.m) < 0 || cmpYM(ny, nm, CAL_MAX.y, CAL_MAX.m) > 0) return;
+      calState.y = ny; calState.m = nm;
+      var sp = parseCalKey(calState.sel);
+      if (sp && (sp.y !== ny || sp.m !== nm)) calState.sel = null;
+      renderCalendar();
+      renderDetail();
+    }
+    if (prev) prev.addEventListener('click', function(){ shift(-1); });
+    if (next) next.addEventListener('click', function(){ shift(1); });
+
+    var grid = $('#cal-grid');
+    if (grid){
+      grid.addEventListener('click', function(ev){
+        var el = ev.target;
+        while (el && el !== grid && !(el.classList && el.classList.contains('cal-day'))) el = el.parentNode;
+        if (!el || el === grid) return;
+        calState.sel = el.getAttribute('data-date');
+        renderCalendar();
+        renderDetail();
+        scrollDetailIntoView();
+      });
+    }
+    $all('.cal-filter').forEach(function(b){
+      b.addEventListener('click', function(){
+        calState.filter = b.getAttribute('data-filter') || 'all';
+        $all('.cal-filter').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        gcEvent('saju_cal_filter', '달력 필터 · ' + (CAL_FILTERS[calState.filter] || CAL_FILTERS.all).label);
+        renderCalendar();
+      });
+    });
+    var ask = $('#cd-ask');
+    if (ask) ask.addEventListener('click', askSelectedDate);
   }
 
   /* =====================================================================
@@ -1613,7 +2156,9 @@
      화면 전환
      ===================================================================== */
   function showScreen(name){
+    if (name !== 'calendar') state.aiScreen = name;
     $all('.screen').forEach(function(s){ s.classList.toggle('active', s.id === 'screen-' + name); });
+    syncModeTabs(name === 'calendar' ? 'calendar' : 'chat');
     window.scrollTo(0, 0);
   }
 
@@ -1826,6 +2371,7 @@
     qInput.placeholder = state.used >= FREE_LIMIT ? '추가로 궁금한 걸 적어보세요' : '사주에게 궁금한 걸 물어보세요';
     updateCount();
     refreshComposer();
+    if (state.pendingQ) applyPendingQ();
     showScreen('chat');
 
     if (!restored) gcEventOnce('saju_chat_start', '사주 챗봇 시작');
@@ -2190,6 +2736,7 @@
     cacheEls();
     wireChat();
     wireLittly();
+    wireCalendar();
 
     // 데모 모드 표시 — 상단 pill 에 '데모' 를 덧붙여 아무도 라이브로 오인하지 않게
     if (IS_DEMO){
@@ -2255,7 +2802,21 @@
     setMbti: setMbti,
     mbtiCode: mbtiCode,
     pillarsGridHtml: pillarsGridHtml,
-    elementBarsHtml: elementBarsHtml
+    elementBarsHtml: elementBarsHtml,
+    goMode: goMode,
+    renderCalendar: renderCalendar,
+    renderDetail: renderDetail,
+    calState: calState,
+    dayInfo: dayInfo,
+    solarToLunarYMD: solarToLunarYMD,
+    calGanji: calGanji,
+    sajuRelation: sajuRelation,
+    buildDateQuestion: buildDateQuestion,
+    askSelectedDate: askSelectedDate,
+    applyPendingQ: applyPendingQ,
+    HOLIDAYS: HOLIDAYS,
+    LUNAR_MONTH_STARTS: LUNAR_MONTH_STARTS,
+    CAL_FILTERS: CAL_FILTERS
   };
 
   init();
